@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation & Static Portability
 
-- [ ] **FOUND-01**: Site compiles cleanly with Next.js App Router static export (`output: 'export'`, `images: { unoptimized: true }`, `trailingSlash: true`, `public/.nojekyll`) for zero-server deployment on Vercel or GitHub Pages
-- [ ] **FOUND-02**: All internal `public/` asset links (resume PDF, thumbnails, diagrams) resolve cleanly under both root (`/`) and subpath (`NEXT_PUBLIC_BASE_PATH`) deployments via a shared path helper
+- [x] **FOUND-01**: Site compiles cleanly with Next.js App Router static export (`output: 'export'`, `images: { unoptimized: true }`, `trailingSlash: true`, `public/.nojekyll`) for zero-server deployment on Vercel or GitHub Pages
+- [x] **FOUND-02**: All internal `public/` asset links (resume PDF, thumbnails, diagrams) resolve cleanly under both root (`/`) and subpath (`NEXT_PUBLIC_BASE_PATH`) deployments via a shared path helper
 - [x] **FOUND-03**: User can toggle between crisp minimal editorial Light and Dark themes with `localStorage` persistence, `prefers-color-scheme` support, zero light-to-dark flash on initial paint, and WCAG AA contrast
-- [ ] **FOUND-04**: Portfolio content (`profile`, `projects`, `certificates`, `leadership`) lives in strongly typed TypeScript/JSON data files validated by Zod and Vitest integrity checks with realistic USM SWE placeholders and a `CONTENT_GUIDE.md` swap checklist
+- [x] **FOUND-04**: Portfolio content (`profile`, `projects`, `certificates`, `leadership`) lives in strongly typed TypeScript/JSON data files validated by Zod and Vitest integrity checks with realistic USM SWE placeholders and a `CONTENT_GUIDE.md` swap checklist
 
 ### Recruiter Overview & Conversion (`/`)
 
@@ -72,10 +72,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete |
+| FOUND-02 | Phase 1 | Complete |
 | FOUND-03 | Phase 1 | Complete |
-| FOUND-04 | Phase 1 | Pending |
+| FOUND-04 | Phase 1 | Complete |
 | HOME-01 | Phase 2 | Pending |
 | HOME-02 | Phase 2 | Pending |
 | HOME-03 | Phase 2 | Pending |

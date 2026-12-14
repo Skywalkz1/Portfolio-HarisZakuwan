@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. All internal `public/` assets (including `public/resume/usm-swe-intern-resume.pdf` and project media paths) resolve accurately under both root (`/`) and `NEXT_PUBLIC_BASE_PATH` subpath builds via a shared helper
   3. Visitor can switch between Light and Dark editorial themes with `localStorage` persistence, `prefers-color-scheme` support, zero light-to-dark flash on initial paint, and WCAG AA contrast
   4. Portfolio content (`profile`, `projects`, `certificates`, `leadership`) lives in typed TypeScript/JSON modules with realistic USM SWE placeholders that pass Zod + Vitest validation and include a `CONTENT_GUIDE.md` swap checklist
-**Plans:** 3/4 plans executed
+**Plans:** 4/4 plans executed
 
 Plans:
 **Wave 1**
@@ -43,7 +43,7 @@ Plans:
 - [x] 01-03-PLAN.md — Editorial Light/Dark theme tokens (`globals.css`), self-hosted Google Fonts, `ThemeProvider`, hydration-safe `ThemeToggle`, and Verification Shell
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 01-04-PLAN.md — Typed portfolio domain layer, Zod v4 validation, realistic USM SWE placeholders, valid resume PDF, `CONTENT_GUIDE.md`, and integrity test suite
+- [x] 01-04-PLAN.md — Typed portfolio domain layer, Zod v4 validation, realistic USM SWE placeholders, valid resume PDF, `CONTENT_GUIDE.md`, and integrity test suite
 **UI hint**: yes
 
 ### Phase 2: App Shell, Zero-Friction Conversion & 30-Second Home Overview
@@ -103,7 +103,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Static-Export Foundation, Editorial Theme & Typed Content Layer | 3/4 | In Progress | - |
+| 1. Static-Export Foundation, Editorial Theme & Typed Content Layer | 4/4 | In Progress | - |
 | 2. App Shell, Zero-Friction Conversion & 30-Second Home Overview | 0/TBD | Not started | - |
 | 3. Multi-Role Project Explorer, Quick-View Drawer & Case Studies | 0/TBD | Not started | - |
 | 4. Verified Credentials & USM Campus Leadership | 0/TBD | Not started | - |
