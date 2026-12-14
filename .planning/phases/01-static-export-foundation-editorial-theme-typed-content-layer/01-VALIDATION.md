@@ -38,10 +38,14 @@ created: "2026-12-14"
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 1-01-01 | 01 | 1 | FOUND-01 | — | Static export produces `out/` with `.nojekyll` and zero runtime server APIs | build / smoke | `npm run build` + check `out/.nojekyll`, `out/index.html`, `out/404.html` | ❌ W0 | ⬜ pending |
-| 1-01-02 | 01 | 1 | FOUND-02 | — | `withBasePath()` normalizes root and subpath prefixes cleanly | unit + build | `npx vitest run tests/unit/assets.test.ts` + subpath build | ❌ W0 | ⬜ pending |
-| 1-02-01 | 02 | 1 | FOUND-03 | — | Hydration-safe `ThemeToggle` (`44px x 44px` slot), `next-themes` class toggle, Tailwind v4 `@theme inline` tokens | unit + CSS check | `npx vitest run tests/unit/theme-toggle.test.tsx` | ❌ W0 | ⬜ pending |
-| 1-03-01 | 03 | 2 | FOUND-04 | T-01-01 / T-01-02 | Zod v4 enforces `https://` URLs, `z.email()`, lowercase `public/` filenames, valid `%PDF-1.` magic bytes, no personal PII | unit / data-integrity | `npx vitest run tests/unit/content.test.ts` | ❌ W0 | ⬜ pending |
+| 1-01-01 | 01 | 1 | FOUND-01 | T-01-SC | Pinned deps checked for clean `postinstall`; `next.config.ts` enforces `output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }` | config / typecheck | `npx tsc --noEmit` | ❌ W0 | ⬜ pending |
+| 1-01-02 | 01 | 1 | FOUND-01, FOUND-02 | T-01-01 | Static tracer build produces `out/index.html`, `out/404.html`, `out/.nojekyll` with `withBasePath()` wired | build / smoke | `npm run build` | ❌ W0 | ⬜ pending |
+| 1-02-01 | 02 | 2 | FOUND-01, FOUND-02 | T-01-02 | ESLint/Prettier/Vitest configured; `.github/workflows/deploy.yml` omits `static_site_generator: next` | lint / typecheck | `npx eslint .` | ❌ W0 | ⬜ pending |
+| 1-02-02 | 02 | 2 | FOUND-02 | T-01-01, T-01-02 | `withBasePath()` normalizes root, subpath, adjacency, and external URLs; subpath `out/index.html` prefixes assets | unit + subpath build | `npx vitest run tests/unit/assets.test.ts` | ❌ W0 | ⬜ pending |
+| 1-03-01 | 03 | 3 | FOUND-03 | T-01-03, T-01-04 | Tailwind v4 `@custom-variant dark` + `@theme inline` tokens, self-hosted Google Fonts, and `next-themes` `ThemeProvider` | typegen + lint | `npm run lint` | ❌ W0 | ⬜ pending |
+| 1-03-02 | 03 | 3 | FOUND-03 | T-01-03, T-01-04 | Hydration-safe `44px x 44px` `ThemeToggle` and Verification Shell (`max-w-[70ch]`, `flex-wrap`) | unit + CSS check | `npx vitest run tests/unit/theme-toggle.test.tsx` | ❌ W0 | ⬜ pending |
+| 1-04-01 | 04 | 4 | FOUND-04 | T-01-05, T-01-06 | Domain types, Zod v4 `https://` + `z.email()` schemas, USM placeholder datasets (`satisfies`), and pure `content.ts` selectors | typecheck + lint | `npx eslint src/types src/lib src/data` | ❌ W0 | ⬜ pending |
+| 1-04-02 | 04 | 4 | FOUND-04, FOUND-01, FOUND-02, FOUND-03 | T-01-05, T-01-06, T-01-07 | Zod bundle + PII guard + `%PDF-1.` / `%%EOF` + `CONTENT_GUIDE.md` + full root & subpath `out/` pipeline | unit + full build | `npx vitest run` | ❌ W0 | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 

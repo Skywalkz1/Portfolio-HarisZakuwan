@@ -652,12 +652,11 @@ function buildMinimalPdf(lines) {
 | A2 | `next-themes@0.4.6` renders without errors in the static production `out/` bundle under Next.js `16.5.1` / React `19.3.1` (only logging a dev-mode warning in `next dev`) | Common Pitfalls | Low — verified from GitHub issues for React 19 + `next-themes`; static `out/` verification in Phase 1 confirms directly |
 | A3 | `Archivo`, `Public_Sans`, and `JetBrains_Mono` accept explicit `weight: '600'`, `['400', '600']`, and `'400'` in `next/font/google` cleanly at build time | Code Examples | Low — standard Google variable font API; caught immediately by `npm run build` |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Pre-installing Playwright now vs Phase 5**
    - What we know: `STACK.md` lists `@playwright/test@1.66.0` and `@axe-core/playwright@4.14.1` in devDependencies `[VERIFIED: .planning/research/STACK.md:37, 53]`, while `ROADMAP.md` assigns Playwright E2E + axe verification to Phase 5 `[VERIFIED: .planning/ROADMAP.md:75-83]`.
-   - What's unclear: Whether Phase 1 needs Playwright installed immediately (which downloads browser binaries) or only `vitest` + `serve`.
-   - Recommendation: Keep Phase 1 focused on `vitest` + `serve` (fast install, zero Chromium download delay), and install `@playwright/test` + `@axe-core/playwright` in Phase 5 (or install the npm devDependencies without `playwright install` until Phase 5).
+   - **RESOLVED:** Keep Phase 1 focused on `vitest` + `serve` (fast install, zero Chromium download delay), and defer `@playwright/test` + `@axe-core/playwright` installation to Phase 5.
 
 ## Environment Availability
 
