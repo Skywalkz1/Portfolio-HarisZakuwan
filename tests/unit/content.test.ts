@@ -115,7 +115,7 @@ describe('public asset existence & placeholder PDF structure', () => {
   it('verifies every referenced public/ asset path is lowercase kebab-case and exists on disk', () => {
     const assetPaths = [
       profile.resumePath,
-      ...projects
+      ...getAllProjects()
         .map((project) => project.thumbnailPath)
         .filter((path): path is string => Boolean(path)),
     ];
