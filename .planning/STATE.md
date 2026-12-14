@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Static-Export Foundation, Editorial Theme & Typed Content Layer
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-12-14T16:29:15.252Z"
+stopped_at: Completed 01-03-PLAN.md
+last_updated: "2026-12-14T16:37:56.815Z"
 last_activity: 2026-12-15
 last_activity_desc: Phase 1 execution started
-state_head: 47c660cd7424af217cf96bb9cd81b28a77c62350
+state_head: 0452d0aa395c2de9203b936643506c34b1e926a0
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 4
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 ## Current Position
 
 Phase: 1 (Static-Export Foundation, Editorial Theme & Typed Content Layer) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 Status: Ready to execute
 Last activity: 2026-12-15 — Phase 1 execution started
 
@@ -58,6 +58,7 @@ Progress: [░░░░░░░░░░] 0%
 |------|----------|-------|-------|
 | Phase 01 P01 | 18 min | 2 tasks | 11 files |
 | Phase 01 P02 | 5 min | 2 tasks | 7 files |
+| Phase 01 P03 | 5 min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Pinned typescript@6.0.2 with explicit types: [node] in tsconfig.json for eslint-config-next compatibility
 - [Phase 01]: Normalized NEXT_PUBLIC_BASE_PATH identically in next.config.ts and src/lib/assets.ts
 - [Phase 01]: Omitted static_site_generator: next in actions/configure-pages@v5 so next.config.ts remains the single NEXT_PUBLIC_BASE_PATH source of truth
+- [Phase 01]: Defined non-colliding :root/.dark CSS variables mapped via @theme inline for dynamic Light/Dark Tailwind v4 utilities
+- [Phase 01]: Used React.useSyncExternalStore in ThemeToggle for hydration-safe mounted guard without react-hooks/set-state-in-effect violations
 
 ### Pending Todos
 
@@ -88,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-14T16:29:15.097Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-12-14T16:37:56.675Z
+Stopped at: Completed 01-03-PLAN.md
 Resume file: None
