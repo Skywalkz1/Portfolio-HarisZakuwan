@@ -112,5 +112,12 @@ a {
     --ink: #18181b;
     --ink-muted: #52525b;
     --border: #e4e2dd;
+    --accent-fill: #1d4ed8;
+    --accent-ink: #1d4ed8;
+    --focus-ring: #1d4ed8;
+    --verified: #166534;
+    --verified-surface: #dcfce7;
+    --verified-ink: #166534;
+    --destructive: #b91c1c;
   }
 }

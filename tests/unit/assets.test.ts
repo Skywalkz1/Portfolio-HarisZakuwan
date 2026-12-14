@@ -44,6 +44,7 @@ describe('withBasePath', () => {
     expect(withBasePath('resume/usm-swe-intern-resume.pdf')).toBe(
       '/resume/usm-swe-intern-resume.pdf',
     );
+    expect(withBasePath('//evil.com/resume.pdf')).toBe('/evil.com/resume.pdf');
     expect(withBasePath('')).toBe('/');
 
     vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/PortfolioInternship');

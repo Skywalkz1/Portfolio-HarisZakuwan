@@ -10,7 +10,7 @@ export function withBasePath(assetPath: string): string {
   }
 
   const basePath = normalizeBasePath(process.env.NEXT_PUBLIC_BASE_PATH);
-  const normalizedAsset = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  const normalizedAsset = `/${trimmed.replace(/^\/+/, '')}`;
 
   if (
     basePath &&

@@ -1,10 +1,8 @@
 import type { NextConfig } from 'next';
 
-const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() ?? '';
-const basePath =
-  rawBasePath && rawBasePath !== '/'
-    ? `/${rawBasePath.replace(/^\/+|\/+$/g, '')}`
-    : '';
+const strippedBasePath =
+  process.env.NEXT_PUBLIC_BASE_PATH?.trim().replace(/^\/+|\/+$/g, '') ?? '';
+const basePath = strippedBasePath ? `/${strippedBasePath}` : '';
 
 const nextConfig: NextConfig = {
   output: 'export',
