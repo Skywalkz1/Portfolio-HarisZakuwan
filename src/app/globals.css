@@ -1,1 +1,116 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #faf9f6;
+  --surface: #ffffff;
+  --surface-muted: #f3f2ee;
+  --ink: #18181b;
+  --ink-muted: #52525b;
+  --border: #e4e2dd;
+  --accent-fill: #1d4ed8;
+  --accent-ink: #1d4ed8;
+  --focus-ring: #1d4ed8;
+  --verified: #166534;
+  --verified-surface: #dcfce7;
+  --verified-ink: #166534;
+  --destructive: #b91c1c;
+}
+
+.dark {
+  --canvas: #0c0c0e;
+  --surface: #16161a;
+  --surface-muted: #222228;
+  --ink: #f4f4f5;
+  --ink-muted: #a1a1aa;
+  --border: #3f3f46;
+  --accent-fill: #2563eb;
+  --accent-ink: #60a5fa;
+  --focus-ring: #60a5fa;
+  --verified: #4ade80;
+  --verified-surface: #14532d;
+  --verified-ink: #bbf7d0;
+  --destructive: #f87171;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-ink: var(--accent-ink);
+  --color-focus-ring: var(--focus-ring);
+  --color-verified: var(--verified);
+  --color-verified-surface: var(--verified-surface);
+  --color-verified-ink: var(--verified-ink);
+  --color-destructive: var(--destructive);
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  caret-color: var(--accent-ink);
+}
+
+.root {
+  isolation: isolate;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+::selection {
+  background-color: #1d4ed8;
+  color: #fafafa;
+}
+
+.dark ::selection {
+  background-color: #60a5fa;
+  color: #0c0c0e;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root,
+  .dark {
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --surface-muted: #f3f2ee;
+    --ink: #18181b;
+    --ink-muted: #52525b;
+    --border: #e4e2dd;
+  }
+}
