@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Static-Export Foundation, Editorial Theme & Typed Content Layer
 status: executing
-stopped_at: Phase 1 UI-SPEC approved
-last_updated: "2026-12-14T15:54:57.234Z"
-last_activity: 2026-12-14
-last_activity_desc: Roadmap created (5 phases, 18/18 v1 requirements mapped)
-state_head: 7fc0eccb2540dcf527806036bc7d31ba946ee4f4
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-12-14T16:20:49.197Z"
+last_activity: 2026-12-15
+last_activity_desc: Phase 1 execution started
+state_head: 15ee2714c023b43ca71567ebfbe45d199cad15ed
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 4
-  completed_plans: 0
+  completed_plans: 1
   percent: 0
 ---
 
@@ -27,10 +27,10 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 
 ## Current Position
 
-Phase: 1 (Static-Export Foundation, Editorial Theme & Typed Content Layer) — READY TO EXECUTE
-Plan: 0 of TBD in current phase
+Phase: 1 (Static-Export Foundation, Editorial Theme & Typed Content Layer) — EXECUTING
+Plan: 2 of 4
 Status: Ready to execute
-Last activity: 2026-12-14 — Roadmap created (5 phases, 18/18 v1 requirements mapped)
+Last activity: 2026-12-15 — Phase 1 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -52,6 +52,11 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 01 P01 | 18 min | 2 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -62,6 +67,8 @@ Recent decisions affecting current work:
 
 - [Roadmap]: Consolidated static-export setup, `next-themes` editorial theming, and typed Zod-validated USM placeholder content (`FOUND-01..04`) into Phase 1 so all subsequent routes build on one verified schema and `withBasePath()` helper.
 - [Roadmap]: Grouped `useSearchParams` (`?role=`), `@base-ui/react` Quick-View modal/drawer, and `/projects/[slug]` static routes (`PROJ-01..04`) into Phase 3 to isolate static-export modal/URL-sync complexity.
+- [Phase 01]: Pinned typescript@6.0.2 with explicit types: [node] in tsconfig.json for eslint-config-next compatibility
+- [Phase 01]: Normalized NEXT_PUBLIC_BASE_PATH identically in next.config.ts and src/lib/assets.ts
 
 ### Pending Todos
 
@@ -79,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-14T15:06:59.359Z
-Stopped at: Phase 1 UI-SPEC approved
-Resume file: D:/PortfolioInternship/.planning/phases/01-static-export-foundation-editorial-theme-typed-content-layer/01-UI-SPEC.md
+Last session: 2026-12-14T16:20:49.053Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: None
