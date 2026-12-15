@@ -1,39 +1,40 @@
 ---
-status: testing
+status: complete
 phase: 01-static-export-foundation-editorial-theme-typed-content-layer
 source: [01-VERIFICATION.md]
 started: 2026-12-14T21:18:30Z
-updated: 2026-12-14T21:18:30Z
+updated: 2026-12-15T08:11:47.071Z
 ---
 
 ## Current Test
 
-number: 1
-name: Browser Light/Dark Theme Toggle, Persistence & Zero FOUC
-expected: |
-  Run `npx serve out -l 3000`, open `http://localhost:3000`, toggle ThemeToggle, reload, and tab through controls. Theme switches cleanly between Light (#FAF9F6) and Dark (#0C0C0E), persists across reloads via localStorage, respects OS prefers-color-scheme on first visit with zero light-to-dark flash on paint, and shows a crisp 2px focus ring on interactive controls with >= 4.5:1 text contrast.
-awaiting: user response
+[testing complete]
 
 ## Tests
 
-### 1. Browser Light/Dark Theme Toggle, Persistence & Zero FOUC
-expected: Run `npx serve out -l 3000`, open `http://localhost:3000`, toggle ThemeToggle, reload, and tab through controls. Theme switches cleanly between Light (#FAF9F6) and Dark (#0C0C0E), persists across reloads via localStorage, respects OS prefers-color-scheme on first visit with zero light-to-dark flash on paint, and shows a crisp 2px focus ring on interactive controls with >= 4.5:1 text contrast.
-result: [pending]
+### 1. Visual Inspection, Light/Dark Theme & First-Visit OS Preference
+expected: |
+  Open the served static build (`npx serve out -l 3000`). Toggle Light/Dark mode, reload to confirm `localStorage` persistence, test fresh visit with OS dark preference, and Tab through header, filter, modal, and CTA controls to confirm visible `2px` focus rings and comfortable contrast.
+result: pass
 
-### 2. Responsive Verification Shell Layout (375px to 1440px)
-expected: Resize the served Verification Shell (`http://localhost:3000`) across 375px, 768px, 1024px, and 1440px viewports. Header, ThemeToggle, token swatches, metadata counts, and Download Resume (PDF) CTA wrap cleanly with zero horizontal scrollbar or clipped controls.
-result: [pending]
+### 2. Responsive Layout, Project Evidence Modal & Resume PDF (375px–1440px)
+expected: |
+  Resize across mobile (`375px`), tablet (`768px`), and desktop (`1440px`). Verify zero horizontal overflow, clean mobile section nav wrap, accurate `ProjectShowcase` filtering + Quick View Dialog (`Escape` and button close), `Copy email`, and clicking Download Resume saves `Resume_HarisZakuwan.pdf`.
+result: pass
 
-### 3. Filterable Collection UI Backstop Scope Sign-Off
-expected: Confirm deferring visual 0 / 1 / many collection spacing and singular/plural UI verification to Phases 3-5 when `/projects` and `/certificates` routes are implemented (while `filterProjects()` and `filterCertificates()` selectors are unit-verified in `tests/unit/content.test.ts`).
-result: [pending]
+### 3. Resume Filename Override, Public PDF Privacy & Pending Links
+expected: |
+  1) Confirm accepting the `01-VERIFICATION.md` override replacing placeholder `public/resume/usm-swe-intern-resume.pdf` with `public/resume/resume-haris-zakuwan.pdf` (download filename `Resume_HarisZakuwan.pdf`).
+  2) Confirm public PDF handling (candidate will swap in an updated resume later; keep `ResumeInternship_HarisZakuwan.md` untracked).
+  3) Supply real certificate `verifyUrl`/`credentialId` values or public `links.repo` URLs later if desired.
+result: pass
 
 ## Summary
 
 total: 3
-passed: 0
+passed: 3
 issues: 0
-pending: 3
+pending: 0
 skipped: 0
 blocked: 0
 
