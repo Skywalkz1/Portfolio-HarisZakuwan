@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Archivo, JetBrains_Mono, Public_Sans } from 'next/font/google';
+import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { getProfile } from '@/lib/content';
@@ -66,6 +67,7 @@ export default function RootLayout({
             >
               {children}
             </main>
+            <SiteFooter profile={profile} />
           </div>
         </ThemeProvider>
       </body>

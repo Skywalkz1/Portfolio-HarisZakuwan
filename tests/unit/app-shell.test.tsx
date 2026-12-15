@@ -14,6 +14,7 @@ vi.mock('next-themes', () => ({
   }),
 }));
 
+import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import {
   PRIMARY_NAV_LINKS,
@@ -114,5 +115,80 @@ describe('SiteHeader', () => {
       'download',
       profile.resumeDownloadFilename,
     );
+  });
+});
+
+describe('SiteFooter', () => {
+  const profile = getProfile();
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('renders conversion controls with subpath-safe Resume link, CopyEmailButton, mailto:, and secure external links', () => {
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', undefined);
+    const { unmount } = render(<SiteFooter profile={profile} />);
+
+    const footer = screen.getByRole('contentinfo');
+    const resumeLink = within(footer).getByRole('link', {
+      name: /Download Resume \(PDF\)/i,
+    });
+    expect(resumeLink).toHaveAttribute('href', profile.resumePath);
+    expect(resumeLink).toHaveAttribute(
+      'download',
+      profile.resumeDownloadFilename,
+    );
+
+    expect(
+      within(footer).getByRole('button', { name: /Copy email/i }),
+    ).toBeInTheDocument();
+
+    const mailtoLink = within(footer).getByRole('link', {
+      name: /Email directly/i,
+    });
+    expect(mailtoLink).toHaveAttribute('href', `mailto:${profile.email}`);
+
+    const githubLink = within(footer).getByRole('link', { name: /GitHub/i });
+    expect(githubLink).toHaveAttribute('href', profile.githubUrl);
+    expect(githubLink).toHaveAttribute('target', '_blank');
+    expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const linkedinLink = within(footer).getByRole('link', {
+      name: /LinkedIn/i,
+    });
+    expect(linkedinLink).toHaveAttribute('href', profile.linkedinUrl);
+    expect(linkedinLink).toHaveAttribute('target', '_blank');
+    expect(linkedinLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    unmount();
+
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/PortfolioInternship');
+    render(<SiteFooter profile={profile} />);
+
+    const subpathResume = screen.getByRole('link', {
+      name: /Download Resume \(PDF\)/i,
+    });
+    expect(subpathResume).toHaveAttribute(
+      'href',
+      `/PortfolioInternship${profile.resumePath}`,
+    );
+    expect(subpathResume).toHaveAttribute(
+      'download',
+      profile.resumeDownloadFilename,
+    );
+  });
+
+  it('renders editorial colophon and identity metadata inside contentinfo landmark', () => {
+    render(<SiteFooter profile={profile} />);
+
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).getByText(profile.name)).toBeInTheDocument();
+    expect(
+      within(footer).getByText(`${profile.availability} · ${profile.location}`),
+    ).toBeInTheDocument();
+    expect(
+      within(footer).getByText(`${profile.university} · ${profile.school}`),
+    ).toBeInTheDocument();
+    expect(within(footer).getByText(profile.email)).toBeInTheDocument();
   });
 });
