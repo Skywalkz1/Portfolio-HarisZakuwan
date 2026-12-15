@@ -203,18 +203,24 @@ describe('CONTENT_GUIDE.md & bundle hygiene', () => {
     expect(guide).toContain('public/resume/resume-haris-zakuwan.pdf');
   });
 
-  it('keeps zod and node:fs out of src/lib/content.ts and src/app/page.tsx', () => {
-    const contentSource = readFileSync(
-      resolve(process.cwd(), 'src/lib/content.ts'),
-      'utf8',
-    );
-    const pageSource = readFileSync(
-      resolve(process.cwd(), 'src/app/page.tsx'),
-      'utf8',
-    );
+  it('keeps zod and node:fs out of runtime content, labels, layout, and route modules', () => {
+    const runtimeFiles = [
+      'src/lib/content.ts',
+      'src/lib/labels.ts',
+      'src/app/layout.tsx',
+      'src/app/page.tsx',
+      'src/app/projects/page.tsx',
+      'src/app/certificates/page.tsx',
+      'src/app/leadership/page.tsx',
+      'src/components/layout/SiteHeader.tsx',
+      'src/components/layout/SiteNav.tsx',
+      'src/components/layout/SiteFooter.tsx',
+    ];
 
-    expect(contentSource).not.toMatch(/from ['"]zod['"]/);
-    expect(contentSource).not.toMatch(/node:fs|from ['"]fs['"]/);
-    expect(pageSource).not.toMatch(/from ['"]zod['"]/);
+    for (const relativePath of runtimeFiles) {
+      const source = readFileSync(resolve(process.cwd(), relativePath), 'utf8');
+      expect(source).not.toMatch(/from ['"]zod['"]/);
+      expect(source).not.toMatch(/node:fs|from ['"]fs['"]/);
+    }
   });
 });
