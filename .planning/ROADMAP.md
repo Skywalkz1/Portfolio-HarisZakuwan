@@ -12,7 +12,7 @@ Build a static-export-friendly (`output: 'export'`), crisp minimal editorial int
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Static-Export Foundation, Editorial Theme & Typed Content Layer** - Configure Next.js static export (`NEXT_PUBLIC_BASE_PATH`, `.nojekyll`), editorial light/dark theme tokens, and Zod-validated USM portfolio data with placeholder resume PDF
+- [x] **Phase 1: Static-Export Foundation, Editorial Theme & Typed Content Layer** - Configure Next.js static export (`NEXT_PUBLIC_BASE_PATH`, `.nojekyll`), editorial light/dark theme tokens, and Zod-validated USM portfolio data with placeholder resume PDF (completed 2026-12-15)
 - [ ] **Phase 2: App Shell, Zero-Friction Conversion & 30-Second Home Overview** - Deliver navigation, global recruiter CTA bar (PDF resume download, one-click email copy, GitHub/LinkedIn), USM academic hero, categorized tech stack, and featured work overview on `/`
 - [ ] **Phase 3: Multi-Role Project Explorer, Quick-View Drawer & Case Studies** - Deliver discipline/stack filtering (`?role=` URL sync), keyboard-accessible Quick-View modal/drawer, and pre-rendered `/projects/[slug]` case studies with QA/Testing and UI/UX evidence
 - [ ] **Phase 4: Verified Credentials & USM Campus Leadership** - Deliver domain-filterable verified certifications on `/certificates` and quantified USM society/hackathon impact on `/leadership`
@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. All internal `public/` assets (including `public/resume/usm-swe-intern-resume.pdf` and project media paths) resolve accurately under both root (`/`) and `NEXT_PUBLIC_BASE_PATH` subpath builds via a shared helper
   3. Visitor can switch between Light and Dark editorial themes with `localStorage` persistence, `prefers-color-scheme` support, zero light-to-dark flash on initial paint, and WCAG AA contrast
   4. Portfolio content (`profile`, `projects`, `certificates`, `leadership`) lives in typed TypeScript/JSON modules with realistic USM SWE placeholders that pass Zod + Vitest validation and include a `CONTENT_GUIDE.md` swap checklist
-**Plans:** 4/4 plans executed
+**Plans:** 4/4 plans complete
 
 Plans:
 **Wave 1**
@@ -103,7 +103,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Static-Export Foundation, Editorial Theme & Typed Content Layer | 4/4 | In Progress | - |
+| 1. Static-Export Foundation, Editorial Theme & Typed Content Layer | 4/4 | Complete    | 2026-12-15 |
 | 2. App Shell, Zero-Friction Conversion & 30-Second Home Overview | 0/TBD | Not started | - |
 | 3. Multi-Role Project Explorer, Quick-View Drawer & Case Studies | 0/TBD | Not started | - |
 | 4. Verified Credentials & USM Campus Leadership | 0/TBD | Not started | - |
