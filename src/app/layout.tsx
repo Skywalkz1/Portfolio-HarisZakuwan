@@ -25,9 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'USM Software Engineering Intern Portfolio',
+  title: 'Haris Zakuwan | USM Software Engineering Intern Portfolio',
   description:
-    'Software Engineering undergraduate at Universiti Sains Malaysia (USM) targeting Software Development, QA & Testing, and UI/UX internships.',
+    'Software Engineering undergraduate at Universiti Sains Malaysia (USM) targeting Software Development, QA & Testing, and UI/UX internships (15 Feb – 1 Aug 2027).',
 };
 
 export default function RootLayout({

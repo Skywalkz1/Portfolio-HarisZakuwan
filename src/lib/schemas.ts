@@ -24,6 +24,13 @@ export const techStackGroupSchema = z.object({
   items: z.array(nonEmptyString).min(1),
 });
 
+export const workExperienceSchema = z.object({
+  role: nonEmptyString,
+  organization: nonEmptyString,
+  timeframe: nonEmptyString,
+  highlights: z.array(nonEmptyString).min(1),
+});
+
 export const profileSchema = z.object({
   name: nonEmptyString,
   headline: nonEmptyString,
@@ -57,6 +64,7 @@ export const profileSchema = z.object({
           'techStack must cover Development, QA & Testing, and UI/UX & Tooling.',
       },
     ),
+  experience: z.array(workExperienceSchema).optional(),
   isPlaceholder: z.boolean().optional(),
 });
 
@@ -71,7 +79,7 @@ export const projectSchema = z.object({
   techStack: z.array(nonEmptyString).min(1),
   thumbnailPath: publicAssetPathSchema.optional(),
   links: z.object({
-    repo: httpsUrlSchema,
+    repo: httpsUrlSchema.optional(),
     live: httpsUrlSchema.optional(),
     figma: httpsUrlSchema.optional(),
   }),
@@ -97,10 +105,10 @@ export const certificateSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: nonEmptyString,
   issuer: nonEmptyString,
-  issuedDate: nonEmptyString,
-  credentialId: nonEmptyString,
+  issuedDate: nonEmptyString.optional(),
+  credentialId: nonEmptyString.optional(),
   domain: certDomainSchema,
-  verifyUrl: httpsUrlSchema,
+  verifyUrl: httpsUrlSchema.optional(),
   skills: z.array(nonEmptyString).min(1),
   isPlaceholder: z.boolean().optional(),
 });

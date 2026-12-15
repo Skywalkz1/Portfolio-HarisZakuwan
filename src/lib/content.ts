@@ -18,6 +18,10 @@ export function getProfile(): ProfileData {
       ...group,
       items: [...group.items],
     })),
+    experience: profile.experience?.map((entry) => ({
+      ...entry,
+      highlights: [...entry.highlights],
+    })),
   };
 }
 

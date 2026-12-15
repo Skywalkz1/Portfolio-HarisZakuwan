@@ -10,6 +10,13 @@ export interface TechStackGroup {
   items: string[];
 }
 
+export interface WorkExperienceItem {
+  role: string;
+  organization: string;
+  timeframe: string;
+  highlights: string[];
+}
+
 export interface ProfileData {
   name: string;
   headline: string;
@@ -27,6 +34,7 @@ export interface ProfileData {
   resumePath: string;
   resumeDownloadFilename: string;
   techStack: TechStackGroup[];
+  experience?: WorkExperienceItem[];
   isPlaceholder?: boolean;
 }
 
@@ -41,7 +49,7 @@ export interface ProjectItem {
   techStack: string[];
   thumbnailPath?: string;
   links: {
-    repo: string;
+    repo?: string;
     live?: string;
     figma?: string;
   };
@@ -67,10 +75,10 @@ export interface CertificateItem {
   id: string;
   title: string;
   issuer: string;
-  issuedDate: string;
-  credentialId: string;
+  issuedDate?: string;
+  credentialId?: string;
   domain: CertDomain;
-  verifyUrl: string;
+  verifyUrl?: string;
   skills: string[];
   isPlaceholder?: boolean;
 }

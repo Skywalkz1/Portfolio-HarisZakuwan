@@ -1,215 +1,207 @@
 import type { ProjectItem } from '@/types/portfolio';
 
-export const projects = [
+export const projects: ProjectItem[] = [
   {
-    slug: 'usm-campus-clinic-queue',
-    title: 'USM Campus Clinic Queue Tracker (Placeholder)',
+    slug: 'bijak-ppdk',
+    title: 'Bijak PPDK — Special-Needs Learning & Educator Platform',
     summary:
-      'Real-time student clinic triage and estimated-wait dashboard reducing walk-in lobby congestion during peak semester hours.',
+      'Multi-role frontend and sensory-safe UI kit with instant Calm Mode CSS tokens, reduced-motion GSAP animations, a First-Then visual schedule, and plugin-based activities.',
     impactMetric:
-      'Cut simulated check-in lookup time by 42% across 300+ peak queue records',
+      'WCAG accessibility verification via Playwright + Axe and shared TypeScript/Zod plugin contracts',
     featured: true,
-    timeframe: 'Jan – Apr 2026',
+    timeframe: 'Academic Project',
     roles: ['software-dev', 'qa-testing', 'ui-ux'],
     techStack: [
-      'TypeScript',
-      'Next.js',
       'React',
+      'TypeScript',
       'Tailwind CSS',
+      'React Router',
+      'Zod',
+      'GSAP',
       'Playwright',
       'Vitest',
     ],
-    links: {
-      repo: 'https://github.com/example-usm-swe/usm-campus-clinic-queue',
-      live: 'https://example-usm-swe.github.io/usm-campus-clinic-queue',
-      figma: 'https://www.figma.com/design/example-clinic-queue-flow',
-    },
+    links: {},
     engineering: {
       architecture:
-        'Modular Next.js App Router frontend backed by typed queue state reducers and deterministic time-slot estimators.',
+        'Multi-role React and TypeScript frontend hosting modular learning activity plugins connected by shared TypeScript and Zod boundary contracts.',
       highlights: [
-        'Implemented idempotent ticket issuance and deterministic wait-time estimation with zero double-booking on rapid clicks.',
-        'Structured queue state transitions as pure reducer functions for fast unit verification and predictable UI updates.',
+        'Engineered a plugin-based activity host and sensory-safe UI kit backed by shared TypeScript/Zod contracts.',
+        'Implemented instant Calm Mode CSS tokens and role-aware routes via React Router.',
+        'Integrated latency probing alongside automated Vitest and Playwright verification.',
       ],
     },
     qaEvidence: {
       strategy:
-        'Unit-tested queue priority reducers with Vitest and automated end-to-end check-in flows plus axe-core accessibility assertions in Playwright.',
+        'Combined runtime Zod boundary validation, Vitest automated unit checks, latency probing, and Playwright + Axe WCAG browser verification.',
       coverageOrMetrics: [
-        '94% line coverage across queue estimation & priority state modules',
-        '18 Playwright E2E assertions covering mobile and desktop viewports',
+        'Automated Playwright + Axe WCAG accessibility verification across multi-role screens',
+        'Runtime contract enforcement with Zod between host shell and activity plugins',
+        'Vitest test suite paired with UI latency probing checks',
       ],
-      ciStatus: 'CI Passing · 42/42 checks',
+      ciStatus: 'Playwright · Vitest · Axe WCAG',
       bugOrEdgeCaseNotes:
-        'Caught and fixed an edge case where midnight UTC rollover reset clinic queue sequence numbers mid-shift.',
+        'Protected sensory-sensitive learners with reduced-motion GSAP controls and strict Zod payload guards on dynamic plugin activity configs.',
     },
     uiuxArtifacts: {
       designGoal:
-        'Enable unwell students on mobile phones to check queue position and walk-in status in under 10 seconds.',
+        'Deliver a predictable, sensory-safe special-needs learning and educator workspace that avoids jarring motion or visual clutter.',
       wireframeOrFlowSummary:
-        'Designed a 3-step triage flow (Select Visit Type -> Confirm Slot -> Live Ticket Status) with high-contrast queue number typography.',
+        'First-Then visual schedule paired with one-click Calm Mode token switching across learner and educator navigation flows.',
       accessibilityNotes: [
-        'Live queue updates announced politely via aria-live="polite" without stealing keyboard focus.',
-        'Verified >= 4.5:1 text contrast and 44px minimum touch targets on all action buttons.',
+        'Instant Calm Mode CSS tokens lowering visual stimulation on demand',
+        'Reduced-motion GSAP transitions safe for motion-sensitive users',
+        'Verified against WCAG standards with automated Playwright and Axe checks',
       ],
     },
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
-    slug: 'coursework-api-qa-harness',
-    title: 'Coursework REST API & Contract QA Harness (Placeholder)',
+    slug: 'cs-careerprep',
+    title: 'CS CareerPrep — Student Career & Opportunity Platform',
     summary:
-      'Automated schema contract and regression suite validating student team API submissions against OpenAPI specs and edge-case payloads.',
+      'Full-stack career readiness web application with multi-facet opportunity discovery, a deadline countdown tracker, career pathways, and a Firebase Cloud Functions ingestion CMS.',
     impactMetric:
-      'Caught 27 contract regressions before demo day across 6 student microservices',
+      'Automated robots.txt-compliant Cheerio ingestion with multimodal LLM extraction & deduplication',
     featured: true,
-    timeframe: 'Sep – Dec 2025',
-    roles: ['qa-testing', 'software-dev'],
+    timeframe: 'Academic Project',
+    roles: ['software-dev', 'qa-testing'],
     techStack: [
-      'TypeScript',
-      'Node.js',
-      'Vitest',
-      'Playwright',
-      'GitHub Actions',
-      'Postman',
-    ],
-    links: {
-      repo: 'https://github.com/example-usm-swe/coursework-api-qa-harness',
-    },
-    engineering: {
-      architecture:
-        'CLI runner and GitHub Actions workflow executing schema assertions, boundary-value fixtures, and latency budgets against staging endpoints.',
-      highlights: [
-        'Built parameterized negative-test fixtures for malformed JSON, missing auth headers, and pagination boundary limits.',
-        'Emitted machine-readable JUnit and Markdown summary artifacts for rapid triage in pull requests.',
-      ],
-    },
-    qaEvidence: {
-      strategy:
-        'Risk-based API contract testing combining boundary-value analysis, status-code invariants, and concurrency race checks.',
-      coverageOrMetrics: [
-        '64 automated negative & boundary assertions across 14 REST endpoints',
-        'Sub-12s full regression feedback loop in GitHub Actions',
-      ],
-      ciStatus: 'CI Passing · 64/64 assertions',
-      bugOrEdgeCaseNotes:
-        'Exposed an unhandled 500 error caused by negative page-size query parameters and added strict schema guards.',
-    },
-    uiuxArtifacts: {
-      designGoal:
-        'Make CI failure diagnostics immediately scannable for undergraduate developers reviewing pull requests.',
-      wireframeOrFlowSummary:
-        'Structured terminal and PR summary tables grouping endpoint, expected contract, actual payload diff, and reproduction curl command.',
-      accessibilityNotes: [
-        'CLI output pairs color status badges with explicit PASS/FAIL text labels for color-blind readability.',
-        'Markdown report tables avoid merged cells so screen readers navigate rows cleanly.',
-      ],
-    },
-    isPlaceholder: true,
-  },
-  {
-    slug: 'usm-peer-review-portal',
-    title: 'USM Coursework Peer-Review Portal Redesign (Placeholder)',
-    summary:
-      'UX research and accessible component redesign streamlining rubric grading and structured feedback for group software engineering labs.',
-    impactMetric:
-      'Reduced average rubric completion steps from 9 clicks to 4 in usability tests',
-    featured: true,
-    timeframe: 'May – Aug 2025',
-    roles: ['ui-ux', 'software-dev'],
-    techStack: [
-      'Figma',
       'React',
       'TypeScript',
+      'Firebase',
+      'Cloud Functions',
       'Tailwind CSS',
-      'WCAG 2.1 AA',
-      'Vitest',
+      'Cheerio',
+      'Zod',
     ],
-    links: {
-      repo: 'https://github.com/example-usm-swe/usm-peer-review-portal',
-      figma: 'https://www.figma.com/design/example-peer-review-portal',
-    },
+    links: {},
     engineering: {
       architecture:
-        'Accessible React component library with keyboard-navigable rubric matrices, persistent draft state, and static validation.',
+        'React + TypeScript web application backed by Firebase Cloud Functions, Firestore Security Rules, multimodal LLM extraction, and an Admin CMS pipeline.',
       highlights: [
-        'Implemented roving tabindex keyboard navigation across rubric criteria rows.',
-        'Extracted semantic Light/Dark design tokens enforcing WCAG 2.1 AA contrast across form states.',
+        'Built multi-facet opportunity discovery, a deadline countdown tracker, career pathways, and a curated tech news and open-source directory.',
+        'Engineered an automated Firebase Cloud Functions ingestion and Admin CMS pipeline with robots.txt-compliant Cheerio scrapers.',
+        'Added multimodal LLM extraction for flyers and captions, URL/title deduplication, role-based Firestore Security Rules, and immutable audit logging.',
       ],
     },
     qaEvidence: {
       strategy:
-        'Component interaction testing with React Testing Library plus automated axe-core audits across keyboard-only submission flows.',
+        'Automated schema validation with Zod, ingestion deduplication across scraped URLs and titles, and role-enforced Firestore Security Rules with immutable audit logs.',
       coverageOrMetrics: [
-        '22 RTL keyboard-navigation and draft-persistence tests passing',
-        '0 serious or critical WCAG 2.1 AA axe-core violations',
+        'robots.txt compliance verified prior to Cheerio scraping runs',
+        'URL and title deduplication preventing repeat opportunity imports',
+        'Role-based Firestore Security Rules with immutable admin audit trail',
       ],
       bugOrEdgeCaseNotes:
-        'Resolved a focus-loss bug when deleting an optional comment block while tabbing backward through criteria.',
+        'Handled noisy flyer images and varied caption formats using multimodal extraction and normalized URL/title deduplication before publishing to the live feed.',
     },
     uiuxArtifacts: {
       designGoal:
-        'Eliminate rubric fatigue and accidental unsubmitted drafts during end-of-sprint peer evaluations.',
+        'Help computer science students triage internship and event deadlines quickly without digging through scattered posters and group chats.',
       wireframeOrFlowSummary:
-        'Iterated from low-fidelity paper flows to interactive Figma prototypes validated with 5 CS classmates using think-aloud tasks.',
+        'Multi-facet filter bar paired with prioritized deadline countdown cards, career pathway guides, and an Admin CMS verification flow.',
       accessibilityNotes: [
-        'Every rating radio group uses explicit fieldset/legend semantics and visible 2px focus outlines.',
-        'Inline validation errors link directly via aria-describedby and never rely on color alone.',
+        'Clear visual hierarchy surfacing application deadlines and eligibility upfront',
+        'Structured Tailwind CSS components supporting straightforward keyboard navigation',
       ],
     },
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
-    slug: 'varsity-event-checkin-desk',
-    title: 'Varsity Tech Event Check-In Desk (Placeholder)',
+    slug: 'securewallet-evhwallet',
+    title: 'SecureWallet (e-VHwallet) — Mobile E-Wallet & Fraud Shield',
     summary:
-      'Offline-resilient attendee check-in web console built for campus tech talks and hackathon registration booths.',
+      'Cross-platform Flutter mobile e-wallet designed for unbanked users with multi-layer fraud flagging, QR scanning and validation, PIN authentication, and downloadable receipts.',
     impactMetric:
-      'Processed 180+ simulated attendee check-ins under intermittent campus Wi-Fi',
-    featured: false,
-    timeframe: 'Feb – Apr 2025',
-    roles: ['software-dev', 'qa-testing', 'ui-ux'],
-    techStack: [
-      'TypeScript',
-      'React',
-      'Next.js',
-      'Tailwind CSS',
-      'Vitest',
-      'Git',
-    ],
+      'End-to-end QR payment validation, PIN shield & transaction receipts for Varsity Hackathon 2026',
+    featured: true,
+    timeframe: 'Varsity Hackathon 2026',
+    roles: ['software-dev', 'ui-ux'],
+    techStack: ['Flutter', 'Dart'],
     links: {
-      repo: 'https://github.com/example-usm-swe/varsity-event-checkin-desk',
-      live: 'https://example-usm-swe.github.io/varsity-event-checkin-desk',
+      live: 'https://canva.link/g5cwcqv80otfl5a',
     },
     engineering: {
       architecture:
-        'Static-first React console storing check-in diffs in localStorage with deterministic CSV export and conflict reconciliation.',
+        'Modular cross-platform Flutter and Dart mobile architecture using provider-based state management and local storage across wallet, bank, and expense modules.',
       highlights: [
-        'Built prefix-indexed participant search keeping lookup under 16ms on low-power laptops.',
-        'Designed idempotent check-in logs safe against duplicate browser tab refreshes.',
+        'Implemented end-to-end QR code scanning, parsing, validation, PIN authentication, payment review, and downloadable transaction receipts.',
+        'Built multi-layer safety controls and fraud flagging tailored to protect unbanked wallet users.',
+        'Structured modular wallet, bank account, expense tracking, and transaction history state with local storage persistence.',
       ],
     },
     qaEvidence: {
       strategy:
-        'State-machine unit tests simulating offline-to-online sync conflicts and malformed CSV roster imports.',
+        'Multi-step payment state validation across QR parsing, fraud flagging prompts, PIN verification, and persistent receipt generation.',
       coverageOrMetrics: [
-        '15 Vitest unit tests covering duplicate check-ins and CSV escaping',
-        'Manual keyboard-only smoke test completed across tablet and desktop widths',
+        'Pre-transfer QR code parsing and validation gate',
+        'PIN authentication required prior to ledger update',
+        'Local storage transaction history with downloadable receipts',
       ],
-      ciStatus: 'CI Passing · 15/15 checks',
       bugOrEdgeCaseNotes:
-        'Fixed CSV formula-injection risk by escaping leading =, +, -, and @ characters on roster export.',
+        'Added explicit pre-transfer payment review and multi-layer fraud flagging alerts to intercept malformed or risky QR payment requests.',
     },
     uiuxArtifacts: {
       designGoal:
-        'Let registration volunteers verify attendees and flag dietary/track notes without leaving the search input.',
+        'Provide a reassuring, easy-to-follow payment journey that empowers unbanked users to spot potential fraud before confirming transfers.',
       wireframeOrFlowSummary:
-        'Single-screen split layout pairing instant search results with a persistent recent check-in log.',
+        'Guided transfer flow from QR scan -> fraud-shield check -> itemized payment review -> PIN entry -> downloadable receipt.',
       accessibilityNotes: [
-        'Search shortcut hints and confirmation banners remain screen-reader accessible via polite live regions.',
-        'Maintains readable hierarchy at 1280px booth monitors and 375px mobile backups.',
+        'Explicit confirmation checkpoints slowing down high-risk transfers safely',
+        'Saved downloadable receipts supporting offline payment verification',
       ],
     },
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
-] satisfies ProjectItem[];
+  {
+    slug: 'hoodtechpc-ecommerce',
+    title: 'Custom PCBuilder & E-Commerce (HoodTechPC)',
+    summary:
+      'Full-stack e-commerce storefront and custom PC builder built in Java Servlets and JSP with native MVC separation, real-time pricing logic, and warranty verification.',
+    impactMetric:
+      'Native MVC OOP architecture uniting custom PC pricing calculations & warranty workflows',
+    featured: true,
+    timeframe: 'Academic Project',
+    roles: ['software-dev', 'ui-ux'],
+    techStack: [
+      'Java Servlets',
+      'JSP',
+      'MySQL',
+      'Bootstrap',
+      'Maven',
+      'Oracle',
+    ],
+    links: {},
+    engineering: {
+      architecture:
+        'Native Model-View-Controller (MVC) and Object-Oriented Programming web application using Java Servlets, JSP views, Maven, and MySQL/Oracle storage.',
+      highlights: [
+        'Developed dynamic product catalog modules backed by relational database records.',
+        'Engineered real-time component pricing logic across custom PC builder configurations.',
+        'Implemented end-to-end warranty verification workflows inside the MVC backend.',
+      ],
+    },
+    qaEvidence: {
+      strategy:
+        'Server-side MVC request handling and database integrity verification across product catalog selections, live pricing totals, and warranty lookups.',
+      coverageOrMetrics: [
+        'MVC controller synchronization between catalog selection and live build price',
+        'Relational MySQL/Oracle query validation for warranty status workflows',
+      ],
+      bugOrEdgeCaseNotes:
+        'Kept component pricing calculation on the Servlet controller side so modified custom builds reflect consistent subtotals before checkout.',
+    },
+    uiuxArtifacts: {
+      designGoal:
+        'Keep part selection and total build pricing transparent for shoppers configuring compatible custom PCs.',
+      wireframeOrFlowSummary:
+        'Bootstrap storefront views pairing category filtering with real-time build price updates and warranty status checks.',
+      accessibilityNotes: [
+        'Structured Bootstrap form controls for hardware catalog filters and warranty checks',
+        'Clear pricing summary separating individual component costs and total build cost',
+      ],
+    },
+    isPlaceholder: false,
+  },
+];

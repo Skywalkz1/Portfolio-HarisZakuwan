@@ -1,55 +1,70 @@
 import type { LeadershipItem } from '@/types/portfolio';
 
-export const leadership = [
+export const leadership: LeadershipItem[] = [
   {
-    id: 'usm-cs-society-tech-exco',
-    role: 'Technical Committee Executive (Placeholder)',
-    organization: 'USM Computer Science Society',
-    timeframe: 'Oct 2025 – Present',
+    id: 'pmi-usm-welfare',
+    role: 'Assistant Executive Committee (Welfare & Volunteering Division)',
+    organization: 'Persatuan Mahasiswa Islam (PMI), USM',
+    timeframe: 'USM Extracurricular Leadership',
     summary:
-      'Co-organized hands-on Git, TypeScript, and automated testing workshops for School of Computer Sciences undergraduates.',
+      'Supported registration operations and led technical and protocol execution for multi-university student programs at Universiti Sains Malaysia.',
     responsibilities: [
-      'Prepared reproducible starter repositories and automated test checks for 3 student workshops.',
-      'Coordinated speaker logistics, room setup, and post-event feedback forms with a 6-person committee.',
+      'Handled participant registration workflows for PMI Sports Day.',
+      'Led the Technical and Protocol department for Malam Kesenian Islam involving partner universities across Malaysia.',
     ],
     impactMetrics: [
-      'Delivered 3 technical workshops with 120+ total student attendees',
-      'Achieved 92% post-session completion rate on workshop starter repos',
+      'Registration Committee for PMI Sports Day (~127 participants)',
+      'Head of Technical & Protocol for Malam Kesenian Islam (245 participants across 5 universities: UPM, UPSI, UTM, UMT, UUM)',
     ],
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
-    id: 'varsity-hackathon-qa-logistics',
-    role: 'Logistics & Demo QA Lead (Placeholder)',
-    organization: 'USM Varsity Hackathon (VHack)',
-    timeframe: 'Feb – Apr 2026',
+    id: 'usm-esport-welfare',
+    role: 'Executive Committee Exco (Team Welfare & Management)',
+    organization: 'USM Esport Club, USM',
+    timeframe: 'USM Extracurricular Leadership',
     summary:
-      'Managed judging-booth technical readiness, submission verification, and smooth live demo transitions across a 36-hour campus hackathon.',
+      'Coordinated player welfare and tournament operations for multi-title online student esports competitions.',
     responsibilities: [
-      'Audited team submission links and repository setup guidelines prior to preliminary judging rounds.',
-      'Trained 14 student volunteers on check-in troubleshooting and accessibility seating protocols.',
+      'Managed team welfare, participant coordination, and tournament scheduling across multiple game titles.',
     ],
     impactMetrics: [
-      'Coordinated 180+ hackathon participants across 45 competing teams',
-      'Zero judging-slot delays during final top-10 live pitch showcase',
+      "Organized NEXGEN'27 across 3 esports tournaments with 200+ online participants",
+      'Coordinated competition tracks across 4 different online game titles',
     ],
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
-    id: 'peer-code-testing-mentor',
-    role: 'Peer Code & Testing Clinic Mentor (Placeholder)',
-    organization: 'USM School of Computer Sciences Peer Mentoring',
-    timeframe: 'Mar – Jul 2025',
+    id: 'gapp-academic-spiritual',
+    role: 'Assistant Exco (Academic & Spiritual Affairs)',
+    organization: 'Gabungan Anak Negeri Pulau Pinang (GAPP), USM',
+    timeframe: 'Mar 2025',
     summary:
-      'Guided first-year programming students on debugging strategies, unit test design, and clear Git commit hygiene during weekly lab clinics.',
+      'Served on the Protocol & Invitation Committee for Pesta Pulau Mutiara (PPM), overseeing official university and stakeholder communications.',
     responsibilities: [
-      'Reviewed student lab assignments for boundary-case bugs, null handling, and readable naming.',
-      'Facilitated weekly 2-hour drop-in clinic sessions before coursework submission deadlines.',
+      'Managed formal invitations, RSVP tracking, and VIP protocol during Pesta Pulau Mutiara (PPM).',
+      'Coordinated reception schedules for university officials, guest speakers, and external stakeholders.',
     ],
     impactMetrics: [
-      'Mentored 45+ first-year CS students across 10 weekly clinic sessions',
-      'Helped 12 lab groups adopt repeatable unit test checklists',
+      'Protocol & Invitation Committee for Pesta Pulau Mutiara (PPM, Mar 2025)',
+      'Coordinated VIP protocol & RSVPs for officials, speakers, and stakeholders',
     ],
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
-] satisfies LeadershipItem[];
+  {
+    id: 'kru-sponsorship',
+    role: 'Executive Committee Exco (Sponsorship & Entrepreneurship)',
+    organization: 'Kelab Rekreasi Unisains (KRU), USM',
+    timeframe: 'USM Extracurricular Leadership',
+    summary:
+      'Contributed to sponsorship outreach and student entrepreneurship planning for Kelab Rekreasi Unisains at USM.',
+    responsibilities: [
+      'Supported club sponsorship proposals and entrepreneurship initiatives within KRU.',
+    ],
+    impactMetrics: [
+      'Sponsorship & Entrepreneurship committee member for Kelab Rekreasi Unisains (KRU)',
+      'Represented USM student computing in Varsity Hackathon 2026',
+    ],
+    isPlaceholder: false,
+  },
+];

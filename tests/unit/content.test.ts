@@ -54,7 +54,7 @@ describe('portfolio content bundle & Zod schema integrity', () => {
     const projectWithoutOptional = {
       ...projects[0],
       thumbnailPath: undefined,
-      links: { repo: projects[0].links.repo },
+      links: {},
       qaEvidence: {
         strategy: projects[0].qaEvidence.strategy,
         coverageOrMetrics: projects[0].qaEvidence.coverageOrMetrics,
@@ -62,6 +62,14 @@ describe('portfolio content bundle & Zod schema integrity', () => {
       },
     };
     expect(projectSchema.safeParse(projectWithoutOptional).success).toBe(true);
+    expect(
+      certificateSchema.safeParse({
+        ...certificates[0],
+        issuedDate: undefined,
+        credentialId: undefined,
+        verifyUrl: undefined,
+      }).success,
+    ).toBe(true);
 
     const { qaEvidence: _qa, ...missingQa } = projects[0];
     void _qa;
@@ -127,10 +135,11 @@ describe('public asset existence & placeholder PDF structure', () => {
     }
   });
 
-  it('verifies public/resume/usm-swe-intern-resume.pdf is a valid non-trivial PDF 1.x document', () => {
+  it('verifies the configured public resume path is a valid non-trivial PDF 1.x document', () => {
     const pdfPath = resolve(
       process.cwd(),
-      'public/resume/usm-swe-intern-resume.pdf',
+      'public',
+      profile.resumePath.slice(1),
     );
     expect(existsSync(pdfPath)).toBe(true);
 
@@ -191,7 +200,7 @@ describe('CONTENT_GUIDE.md & bundle hygiene', () => {
     expect(guide).toContain('src/data/projects.ts');
     expect(guide).toContain('src/data/certificates.ts');
     expect(guide).toContain('src/data/leadership.ts');
-    expect(guide).toContain('public/resume/usm-swe-intern-resume.pdf');
+    expect(guide).toContain('public/resume/resume-haris-zakuwan.pdf');
   });
 
   it('keeps zod and node:fs out of src/lib/content.ts and src/app/page.tsx', () => {
