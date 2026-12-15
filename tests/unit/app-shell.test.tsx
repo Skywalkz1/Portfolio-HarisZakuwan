@@ -82,6 +82,11 @@ describe('SiteHeader', () => {
       expect(activeLinks[0]).toHaveTextContent('Projects');
     }
 
+    expect(screen.getByRole('link', { name: profile.name })).toHaveAttribute(
+      'href',
+      '/',
+    );
+
     expect(
       screen.getByRole('button', { name: 'Switch to dark mode' }),
     ).toBeInTheDocument();

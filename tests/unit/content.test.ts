@@ -215,6 +215,7 @@ describe('CONTENT_GUIDE.md & bundle hygiene', () => {
       'src/components/layout/SiteHeader.tsx',
       'src/components/layout/SiteNav.tsx',
       'src/components/layout/SiteFooter.tsx',
+      'src/components/shared/WorkExperienceList.tsx',
     ];
 
     for (const relativePath of runtimeFiles) {

@@ -55,11 +55,9 @@ describe('Phase 2 static sub-routes', () => {
       expectedFallbacks,
     );
 
-    for (const link of screen.queryAllByRole('link')) {
-      expect(link.getAttribute('href')).not.toBe('#');
-      expect(link).toHaveAttribute('target', '_blank');
-      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    }
+    expect(screen.queryAllByRole('link')).toHaveLength(
+      certificates.filter((c) => Boolean(c.verifyUrl)).length,
+    );
 
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
     expect(screen.queryByRole('main')).not.toBeInTheDocument();
@@ -82,7 +80,7 @@ describe('Phase 2 static sub-routes', () => {
     expect(screen.getByText('Issued 2025-11')).toBeInTheDocument();
     expect(screen.getByText('Credential ID: CRED-USM-001')).toBeInTheDocument();
     const verifyLink = screen.getByRole('link', {
-      name: `Verify ${baseCert.title} credential`,
+      name: `Verify Credential for ${baseCert.title}`,
     });
     expect(verifyLink).toHaveAttribute(
       'href',

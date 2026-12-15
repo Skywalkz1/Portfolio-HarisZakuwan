@@ -7,6 +7,7 @@ import type { ProfileData } from '@/types/portfolio';
 
 export function SiteHeader({ profile }: { profile: ProfileData }) {
   const initials = profile.name
+    .trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? '')
@@ -19,10 +20,13 @@ export function SiteHeader({ profile }: { profile: ProfileData }) {
           href="/"
           className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-ink transition-colors duration-150 hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded border border-border bg-surface font-mono text-sm text-ink">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-8 w-8 items-center justify-center rounded border border-border bg-surface font-mono text-sm text-ink"
+          >
             {initials}
           </span>
-          <span className="hidden sm:inline">{profile.name}</span>
+          <span className="sr-only sm:not-sr-only">{profile.name}</span>
         </Link>
 
         <SiteNav variant="desktop" />

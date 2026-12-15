@@ -88,10 +88,10 @@ export default function CertificatesPage() {
                   href={cert.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Verify ${cert.title} credential`}
                   className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-accent-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
                 >
-                  <span>Verify Credential</span>
+                  <span>Verify Credential</span>{' '}
+                  <span className="sr-only">for {cert.title}</span>
                   <ArrowUpRight
                     className="h-4 w-4"
                     strokeWidth={1.75}
