@@ -18,6 +18,7 @@ export const profile = {
   resumePath: '/resume/resume-haris-zakuwan.pdf',
   resumeDownloadFilename: 'Resume_HarisZakuwan.pdf',
   avatarPath: '/images/profile-haris.jpg',
+  badgeBackImagePath: '/images/haris-zakuwan.jpg',
   techStack: [
     {
       category: 'Development',

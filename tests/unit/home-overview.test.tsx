@@ -76,7 +76,7 @@ describe('HomePage 30-second recruiter overview', () => {
     });
     expect(directEmailLink).toHaveAttribute('href', `mailto:${profile.email}`);
 
-    const githubLink = screen.getByRole('link', { name: /GitHub/i });
+    const githubLink = screen.getByRole('link', { name: 'GitHub' });
     expect(githubLink).toHaveAttribute('href', profile.githubUrl);
     expect(githubLink).toHaveAttribute('target', '_blank');
     expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');

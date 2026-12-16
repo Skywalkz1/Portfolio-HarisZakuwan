@@ -28,7 +28,9 @@ export const projects: ProjectItem[] = [
       '/projects/bijak-ppdk/screen-3.jpg',
       '/projects/bijak-ppdk/screen-5.jpg',
     ],
-    links: {},
+    links: {
+      repo: 'https://github.com/Skywalkz1/CSE341-G5-ASG2',
+    },
     engineering: {
       architecture:
         'Multi-role React and TypeScript frontend separating Child Learner, Educator Notebook, and Admin Console workspaces with plugin-based activities and shared Zod boundary contracts.',
@@ -89,7 +91,9 @@ export const projects: ProjectItem[] = [
       '/projects/cs-careerprep/screen-2.jpg',
       '/projects/cs-careerprep/screen-5.jpg',
     ],
-    links: {},
+    links: {
+      repo: 'https://github.com/akaNazrul/CAT304-G35-Project',
+    },
     engineering: {
       architecture:
         'React + TypeScript web application backed by Firebase Cloud Functions, Firestore Security Rules, multimodal LLM extraction, and an Admin CMS lifecycle pipeline (DRAFT -> PUBLISHED -> ARCHIVED).',
@@ -198,7 +202,9 @@ export const projects: ProjectItem[] = [
       '/projects/hoodtechpc/screen-2.png',
       '/projects/hoodtechpc/screen-3.png',
     ],
-    links: {},
+    links: {
+      repo: 'https://github.com/Skywalkz1/CAT201-Assignment-2',
+    },
     engineering: {
       architecture:
         'Native Model-View-Controller (MVC) and Object-Oriented Programming web application using Java Servlets, JSP views, Maven, and MySQL/Oracle relational storage.',
