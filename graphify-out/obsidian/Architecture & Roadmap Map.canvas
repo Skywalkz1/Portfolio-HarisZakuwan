@@ -1,0 +1,384 @@
+{
+  "nodes": [
+    {
+      "id": "grp_hubs",
+      "type": "group",
+      "label": "Curated Map Hubs",
+      "x": 0,
+      "y": 0,
+      "width": 880,
+      "height": 340,
+      "color": "5"
+    },
+    {
+      "id": "grp_app",
+      "type": "group",
+      "label": "App, UI & Data Runtime (src/)",
+      "x": 940,
+      "y": 0,
+      "width": 940,
+      "height": 540,
+      "color": "4"
+    },
+    {
+      "id": "grp_roadmap",
+      "type": "group",
+      "label": "5-Phase Roadmap & Open Gaps",
+      "x": 0,
+      "y": 400,
+      "width": 880,
+      "height": 420,
+      "color": "2"
+    },
+    {
+      "id": "c_moc",
+      "type": "file",
+      "file": "00 - Project Map.md",
+      "x": 300,
+      "y": 50,
+      "width": 280,
+      "height": 70
+    },
+    {
+      "id": "c_m1",
+      "type": "file",
+      "file": "Maps/01 - Architecture & Runtime.md",
+      "x": 30,
+      "y": 150,
+      "width": 250,
+      "height": 65
+    },
+    {
+      "id": "c_m2",
+      "type": "file",
+      "file": "Maps/02 - Data Layer, Zod & Privacy.md",
+      "x": 315,
+      "y": 150,
+      "width": 250,
+      "height": 65
+    },
+    {
+      "id": "c_m3",
+      "type": "file",
+      "file": "Maps/03 - Editorial Theme & UI System.md",
+      "x": 600,
+      "y": 150,
+      "width": 250,
+      "height": 65
+    },
+    {
+      "id": "c_m4",
+      "type": "file",
+      "file": "Maps/04 - Roadmap, Phases & Requirements.md",
+      "x": 30,
+      "y": 245,
+      "width": 250,
+      "height": 65
+    },
+    {
+      "id": "c_m5",
+      "type": "file",
+      "file": "Maps/05 - Verification, Tests & Open Gaps.md",
+      "x": 315,
+      "y": 245,
+      "width": 250,
+      "height": 65
+    },
+    {
+      "id": "c_m6",
+      "type": "file",
+      "file": "Maps/06 - Candidate Profile & Resume Map.md",
+      "x": 600,
+      "y": 245,
+      "width": 250,
+      "height": 65
+    },
+    {
+      "id": "c_layout",
+      "type": "file",
+      "file": "layout.tsx.md",
+      "x": 970,
+      "y": 60,
+      "width": 200,
+      "height": 60
+    },
+    {
+      "id": "c_page",
+      "type": "file",
+      "file": "apppage.tsx.md",
+      "x": 1220,
+      "y": 60,
+      "width": 200,
+      "height": 60
+    },
+    {
+      "id": "c_showcase",
+      "type": "file",
+      "file": "ProjectShowcase.tsx.md",
+      "x": 1480,
+      "y": 60,
+      "width": 220,
+      "height": 60
+    },
+    {
+      "id": "c_toggle",
+      "type": "file",
+      "file": "ThemeToggle.tsx.md",
+      "x": 1480,
+      "y": 150,
+      "width": 220,
+      "height": 60
+    },
+    {
+      "id": "c_copy",
+      "type": "file",
+      "file": "CopyEmailButton.tsx.md",
+      "x": 1480,
+      "y": 240,
+      "width": 220,
+      "height": 60
+    },
+    {
+      "id": "c_content",
+      "type": "file",
+      "file": "content.ts.md",
+      "x": 1220,
+      "y": 210,
+      "width": 200,
+      "height": 60
+    },
+    {
+      "id": "c_assets",
+      "type": "file",
+      "file": "assets.ts.md",
+      "x": 970,
+      "y": 210,
+      "width": 200,
+      "height": 60
+    },
+    {
+      "id": "c_schemas",
+      "type": "file",
+      "file": "schemas.ts.md",
+      "x": 970,
+      "y": 340,
+      "width": 200,
+      "height": 60
+    },
+    {
+      "id": "c_types",
+      "type": "file",
+      "file": "portfolio.ts.md",
+      "x": 1220,
+      "y": 340,
+      "width": 200,
+      "height": 60
+    },
+    {
+      "id": "c_deploy",
+      "type": "file",
+      "file": "deploy.yml.md",
+      "x": 1480,
+      "y": 340,
+      "width": 220,
+      "height": 60
+    },
+    {
+      "id": "c_ctest",
+      "type": "file",
+      "file": "content.test.ts.md",
+      "x": 1220,
+      "y": 440,
+      "width": 200,
+      "height": 60
+    },
+    {
+      "id": "c_p1",
+      "type": "file",
+      "file": "Roadmap/Phase 1 - Static-Export Foundation.md",
+      "x": 30,
+      "y": 460,
+      "width": 260,
+      "height": 65
+    },
+    {
+      "id": "c_p2",
+      "type": "file",
+      "file": "Roadmap/Phase 2 - 30-Second Home Overview.md",
+      "x": 310,
+      "y": 460,
+      "width": 260,
+      "height": 65
+    },
+    {
+      "id": "c_p3",
+      "type": "file",
+      "file": "Roadmap/Phase 3 - Multi-Role Explorer & Case Studies.md",
+      "x": 590,
+      "y": 460,
+      "width": 260,
+      "height": 65
+    },
+    {
+      "id": "c_p4",
+      "type": "file",
+      "file": "Roadmap/Phase 4 - Credentials & USM Leadership.md",
+      "x": 160,
+      "y": 555,
+      "width": 260,
+      "height": 65
+    },
+    {
+      "id": "c_p5",
+      "type": "file",
+      "file": "Roadmap/Phase 5 - Responsive Polish & Static-Bundle E2E.md",
+      "x": 450,
+      "y": 555,
+      "width": 280,
+      "height": 65
+    },
+    {
+      "id": "c_g1",
+      "type": "file",
+      "file": "Roadmap/Gap - Resume Filename Plan Override.md",
+      "x": 30,
+      "y": 665,
+      "width": 260,
+      "height": 65
+    },
+    {
+      "id": "c_g2",
+      "type": "file",
+      "file": "Roadmap/Gap - Public Resume PDF PII Review.md",
+      "x": 310,
+      "y": 665,
+      "width": 260,
+      "height": 65
+    },
+    {
+      "id": "c_g3",
+      "type": "file",
+      "file": "Roadmap/Gap - Post-Polish Browser & Axe Verification.md",
+      "x": 590,
+      "y": 665,
+      "width": 260,
+      "height": 65
+    }
+  ],
+  "edges": [
+    {
+      "id": "ce_1",
+      "fromNode": "c_moc",
+      "toNode": "c_m1",
+      "label": "Architecture"
+    },
+    {
+      "id": "ce_2",
+      "fromNode": "c_moc",
+      "toNode": "c_m2",
+      "label": "Data & Zod"
+    },
+    {
+      "id": "ce_3",
+      "fromNode": "c_moc",
+      "toNode": "c_m3",
+      "label": "Theme & UI"
+    },
+    {
+      "id": "ce_4",
+      "fromNode": "c_moc",
+      "toNode": "c_m4",
+      "label": "Roadmap"
+    },
+    {
+      "id": "ce_5",
+      "fromNode": "c_moc",
+      "toNode": "c_m5",
+      "label": "QA & Gaps"
+    },
+    {
+      "id": "ce_6",
+      "fromNode": "c_moc",
+      "toNode": "c_m6",
+      "label": "Candidate"
+    },
+    {
+      "id": "ce_7",
+      "fromNode": "c_layout",
+      "toNode": "c_page",
+      "label": "wraps"
+    },
+    {
+      "id": "ce_8",
+      "fromNode": "c_page",
+      "toNode": "c_showcase",
+      "label": "renders"
+    },
+    {
+      "id": "ce_9",
+      "fromNode": "c_page",
+      "toNode": "c_toggle",
+      "label": "renders"
+    },
+    {
+      "id": "ce_10",
+      "fromNode": "c_page",
+      "toNode": "c_copy",
+      "label": "renders"
+    },
+    {
+      "id": "ce_11",
+      "fromNode": "c_content",
+      "toNode": "c_page",
+      "label": "typed data"
+    },
+    {
+      "id": "ce_12",
+      "fromNode": "c_assets",
+      "toNode": "c_page",
+      "label": "withBasePath()"
+    },
+    {
+      "id": "ce_13",
+      "fromNode": "c_types",
+      "toNode": "c_content",
+      "label": "contracts"
+    },
+    {
+      "id": "ce_14",
+      "fromNode": "c_schemas",
+      "toNode": "c_ctest",
+      "label": "Zod tests"
+    },
+    {
+      "id": "ce_15",
+      "fromNode": "c_p1",
+      "toNode": "c_p2",
+      "label": "unblocks"
+    },
+    {
+      "id": "ce_16",
+      "fromNode": "c_p2",
+      "toNode": "c_p3",
+      "label": "unblocks"
+    },
+    {
+      "id": "ce_17",
+      "fromNode": "c_p2",
+      "toNode": "c_p4",
+      "label": "unblocks"
+    },
+    {
+      "id": "ce_18",
+      "fromNode": "c_p3",
+      "toNode": "c_p5",
+      "label": "feeds"
+    },
+    {
+      "id": "ce_19",
+      "fromNode": "c_p4",
+      "toNode": "c_p5",
+      "label": "feeds"
+    }
+  ]
+}

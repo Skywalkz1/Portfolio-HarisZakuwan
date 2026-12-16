@@ -46,7 +46,7 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
         type="button"
         onClick={handleCopy}
         className={cn(
-          'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink',
+          'glass-control inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink',
           className,
         )}
       >

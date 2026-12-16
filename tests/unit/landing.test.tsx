@@ -40,6 +40,11 @@ describe('ProjectShowcase', () => {
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText(projects[0].title)).toBeInTheDocument();
     expect(
+      within(dialog).getByRole('img', {
+        name: new RegExp(`${projects[0].title} webpage screenshot`),
+      }),
+    ).toBeInTheDocument();
+    expect(
       within(dialog).getByText('Engineering Architecture'),
     ).toBeInTheDocument();
     expect(
@@ -78,6 +83,50 @@ describe('ProjectShowcase', () => {
     for (const link of allLinks) {
       expect(link.getAttribute('href')).toMatch(/^https:\/\//);
     }
+  });
+
+  it('cycles through multiple project screenshots inside the Quick View Evidence modal', async () => {
+    const user = userEvent.setup();
+    const multiShotProject = {
+      ...projects[0],
+      thumbnailPath: '/projects/shot-1.png',
+      screenshots: ['/projects/shot-2.png', '/projects/shot-3.png'],
+    };
+    render(<ProjectShowcase projects={[multiShotProject]} />);
+
+    expect(screen.getByText('3 screens')).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('button', { name: /Quick View Evidence/i }),
+    );
+    const dialog = await screen.findByRole('dialog');
+
+    expect(within(dialog).getByText('1 / 3')).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('img', {
+        name: `${multiShotProject.title} webpage screenshot 1 of 3`,
+      }),
+    ).toHaveAttribute('src', '/projects/shot-1.png');
+
+    await user.click(
+      within(dialog).getByRole('button', { name: 'Next screenshot' }),
+    );
+    expect(within(dialog).getByText('2 / 3')).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('img', {
+        name: `${multiShotProject.title} webpage screenshot 2 of 3`,
+      }),
+    ).toHaveAttribute('src', '/projects/shot-2.png');
+
+    await user.click(
+      within(dialog).getByRole('button', { name: 'View screenshot 3 of 3' }),
+    );
+    expect(within(dialog).getByText('3 / 3')).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('img', {
+        name: `${multiShotProject.title} webpage screenshot 3 of 3`,
+      }),
+    ).toHaveAttribute('src', '/projects/shot-3.png');
   });
 });
 

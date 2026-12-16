@@ -1,0 +1,78 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - file.hasTag("graphify/code")
+
+formulas:
+  code_area: 'if(!source_file, "External", if(source_file.startsWith("src/app"), "App Router", if(source_file.startsWith("src/components"), "UI Components", if(source_file.startsWith("src/data"), "Typed Data", if(source_file.startsWith("src/lib"), "Core Lib", if(source_file.startsWith("src/types"), "Domain Types", if(source_file.startsWith("tests"), "Unit Tests", "Config & CI")))))))'
+  hub_tier: 'if(degree >= 10, "⭐ Core Hub", if(degree >= 4, "🔗 Connected", "• Symbol"))'
+
+properties:
+  note.layer:
+    displayName: "Layer"
+  note.degree:
+    displayName: "Degree"
+  note.location:
+    displayName: "Location"
+  note.source_file:
+    displayName: "Source File"
+  note.community:
+    displayName: "Community"
+  formula.code_area:
+    displayName: "Code Area"
+  formula.hub_tier:
+    displayName: "Hub Tier"
+
+summaries:
+  degree: Average
+
+views:
+  - type: table
+    name: "All Code Symbols"
+    sort:
+      - property: degree
+        direction: DESC
+      - property: source_file
+        direction: ASC
+    order:
+      - file.name
+      - formula.code_area
+      - formula.hub_tier
+      - degree
+      - location
+      - source_file
+    summaries:
+      degree: Average
+
+  - type: kanban
+    name: "Codebase by Layer"
+    groupBy:
+      property: note.layer
+      direction: ASC
+    groupOrder:
+      - App & UI
+      - Data & Domain
+      - Lib & Validation
+      - Tests & QA
+      - Config & CI
+    sort:
+      - property: degree
+        direction: DESC
+    order:
+      - file.name
+      - degree
+      - source_file
+
+  - type: cards
+    name: "Core Code Hubs"
+    filters:
+      and:
+        - 'degree >= 5'
+    sort:
+      - property: degree
+        direction: DESC
+    order:
+      - file.name
+      - formula.code_area
+      - degree
+      - source_file

@@ -47,6 +47,8 @@ export const profileSchema = z.object({
   linkedinUrl: httpsUrlSchema,
   resumePath: publicAssetPathSchema,
   resumeDownloadFilename: z.string().regex(/^[A-Za-z0-9_-]+\.pdf$/),
+  avatarPath: publicAssetPathSchema.optional(),
+  badgeBackImagePath: publicAssetPathSchema.optional(),
   techStack: z
     .array(techStackGroupSchema)
     .length(3)
@@ -78,6 +80,8 @@ export const projectSchema = z.object({
   roles: z.array(roleTrackSchema).min(1),
   techStack: z.array(nonEmptyString).min(1),
   thumbnailPath: publicAssetPathSchema.optional(),
+  screenshots: z.array(publicAssetPathSchema).optional(),
+  imageFit: z.enum(['cover', 'contain']).optional(),
   links: z.object({
     repo: httpsUrlSchema.optional(),
     live: httpsUrlSchema.optional(),
@@ -108,7 +112,10 @@ export const certificateSchema = z.object({
   issuedDate: nonEmptyString.optional(),
   credentialId: nonEmptyString.optional(),
   domain: certDomainSchema,
+  summary: nonEmptyString.optional(),
   verifyUrl: httpsUrlSchema.optional(),
+  imagePath: publicAssetPathSchema.optional(),
+  pdfPath: publicAssetPathSchema.optional(),
   skills: z.array(nonEmptyString).min(1),
   isPlaceholder: z.boolean().optional(),
 });
@@ -121,6 +128,9 @@ export const leadershipSchema = z.object({
   summary: nonEmptyString,
   responsibilities: z.array(nonEmptyString).min(1),
   impactMetrics: z.array(nonEmptyString).min(1),
+  imagePath: publicAssetPathSchema.optional(),
+  images: z.array(publicAssetPathSchema).optional(),
+  imageCaption: nonEmptyString.optional(),
   isPlaceholder: z.boolean().optional(),
 });
 

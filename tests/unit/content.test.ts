@@ -122,11 +122,19 @@ describe('URL protocol & PII safety guards', () => {
 describe('public asset existence & placeholder PDF structure', () => {
   it('verifies every referenced public/ asset path is lowercase kebab-case and exists on disk', () => {
     const assetPaths = [
-      profile.resumePath,
-      ...getAllProjects()
-        .map((project) => project.thumbnailPath)
-        .filter((path): path is string => Boolean(path)),
-    ];
+      getProfile().resumePath,
+      getProfile().avatarPath,
+      getProfile().badgeBackImagePath,
+      ...getAllProjects().flatMap((project) => [
+        project.thumbnailPath,
+        ...(project.screenshots ?? []),
+      ]),
+      ...getAllCertificates().flatMap((cert) => [cert.imagePath, cert.pdfPath]),
+      ...getAllLeadership().flatMap((item) => [
+        item.imagePath,
+        ...(item.images ?? []),
+      ]),
+    ].filter((path): path is string => Boolean(path));
 
     for (const assetPath of assetPaths) {
       expect(assetPath).toMatch(LOWERCASE_ASSET_RE);
@@ -215,6 +223,7 @@ describe('CONTENT_GUIDE.md & bundle hygiene', () => {
       'src/components/layout/SiteHeader.tsx',
       'src/components/layout/SiteNav.tsx',
       'src/components/layout/SiteFooter.tsx',
+      'src/components/shared/MediaFrame.tsx',
       'src/components/shared/WorkExperienceList.tsx',
     ];
 

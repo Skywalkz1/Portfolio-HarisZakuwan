@@ -2,6 +2,8 @@
 
 import * as React from 'react';
 import { Dialog } from '@base-ui/react/dialog';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -13,8 +15,13 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
+import { MediaFrame } from '@/components/shared/MediaFrame';
+import { MediaGallery } from '@/components/shared/MediaGallery';
+import { collectMediaImages } from '@/lib/assets';
 import { cn } from '@/lib/cn';
 import type { ProjectItem, RoleTrack } from '@/types/portfolio';
+
+gsap.registerPlugin(useGSAP);
 
 type FilterValue = RoleTrack | 'all';
 
@@ -39,6 +46,34 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   const [activeRole, setActiveRole] = React.useState<FilterValue>('all');
   const [selectedProject, setSelectedProject] =
     React.useState<ProjectItem | null>(null);
+  const popupRef = React.useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (!selectedProject || !popupRef.current) {
+        return;
+      }
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          popupRef.current,
+          { y: 12, scale: 0.97, autoAlpha: 0 },
+          {
+            y: 0,
+            scale: 1,
+            autoAlpha: 1,
+            duration: 0.24,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility',
+          },
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { dependencies: [selectedProject] },
+  );
 
   const visibleProjects = React.useMemo(() => {
     if (activeRole === 'all') {
@@ -75,13 +110,13 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-3.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink',
                 isActive
                   ? 'border-accent-fill bg-accent-fill text-white'
-                  : 'border-border bg-surface text-ink hover:bg-surface-muted',
+                  : 'glass-control text-ink hover:border-ink-muted/40',
               )}
             >
               <span>{option.label}</span>
               <span
                 className={cn(
-                  'rounded px-1.5 py-0.5 font-mono text-xs tabular-nums',
+                  'rounded px-1.5 py-0.5 font-mono text-sm tabular-nums',
                   isActive
                     ? 'bg-white/20 text-white'
                     : 'bg-surface-muted text-ink-muted',
@@ -100,14 +135,14 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
       </p>
 
       {visibleProjects.length === 0 ? (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-md border border-border bg-surface p-6">
+        <div className="glass-mirror mt-6 flex flex-wrap items-center justify-between gap-4 rounded-md border p-6">
           <p className="text-sm text-ink-muted">
             No matching projects found for this role filter.
           </p>
           <button
             type="button"
             onClick={() => setActiveRole('all')}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-border bg-canvas px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+            className="glass-control inline-flex min-h-11 cursor-pointer items-center rounded-md border px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
           >
             Reset filters
           </button>
@@ -118,30 +153,58 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
             const hasLinks = Boolean(
               project.links.repo || project.links.live || project.links.figma,
             );
+            const screenshots = collectMediaImages(
+              project.thumbnailPath,
+              project.screenshots,
+            );
+            const coverScreenshot = screenshots[0];
 
             return (
               <article
                 key={project.slug}
-                className="flex flex-col justify-between rounded-md border border-border bg-surface p-6 transition-colors duration-150 hover:border-ink-muted/60"
+                data-glass-lift=""
+                className="glass-mirror flex flex-col justify-between rounded-md border p-6 transition-colors duration-150 hover:border-ink-muted/45"
               >
+                <span className="glass-sheen-layer" aria-hidden="true" />
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {project.roles.map((role) => (
                         <span
                           key={role}
-                          className="inline-flex items-center rounded border border-border bg-surface-muted px-2 py-0.5 text-xs font-semibold text-ink-muted"
+                          className="glass-pill inline-flex items-center rounded border px-2 py-0.5 text-sm font-semibold text-ink-muted"
                         >
                           {ROLE_LABELS[role]}
                         </span>
                       ))}
                     </div>
-                    <span className="font-mono text-xs text-ink-muted tabular-nums">
+                    <span className="font-mono text-sm text-ink-muted tabular-nums">
                       {project.timeframe}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-xl leading-[1.25] font-semibold tracking-[-0.02em] text-balance text-ink">
+                  <MediaFrame
+                    src={coverScreenshot}
+                    alt={`${project.title} webpage screenshot`}
+                    aspect="landscape"
+                    fallbackIcon="monitor"
+                    fallbackTitle="Webpage screenshot"
+                    fallbackSubtitle={project.roles
+                      .map((r) => ROLE_LABELS[r])
+                      .join(' · ')}
+                    browserBar
+                    browserLabel={
+                      screenshots.length > 1
+                        ? `${screenshots.length} screens`
+                        : project.links.live
+                          ? 'Live deployment'
+                          : project.timeframe
+                    }
+                    imageFit={project.imageFit}
+                    className="mt-4"
+                  />
+
+                  <h3 className="mt-4 font-display text-base leading-[1.3] font-semibold tracking-[-0.02em] text-balance text-ink">
                     {project.title}
                   </h3>
 
@@ -149,7 +212,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                     {project.summary}
                   </p>
 
-                  <div className="mt-4 flex items-start gap-2.5 rounded-md border border-border bg-surface-muted px-3.5 py-2.5">
+                  <div className="mt-4 flex items-start gap-2.5 rounded-md border border-border bg-surface-muted/80 px-3.5 py-2.5">
                     <TrendingUp
                       className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink"
                       strokeWidth={1.75}
@@ -162,7 +225,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
 
                   {project.qaEvidence.ciStatus ? (
                     <div className="mt-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-verified-surface px-2.5 py-1 font-mono text-xs text-verified-ink">
+                      <span className="inline-flex items-center gap-1.5 rounded-md bg-verified-surface px-2.5 py-1 font-mono text-sm text-verified-ink">
                         <CheckCircle2
                           className="h-3.5 w-3.5 shrink-0"
                           strokeWidth={2}
@@ -180,7 +243,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                     {project.techStack.map((tech) => (
                       <li
                         key={tech}
-                        className="rounded border border-border bg-canvas px-2 py-0.5 font-mono text-xs text-ink-muted"
+                        className="rounded border border-border bg-canvas/80 px-2 py-0.5 font-mono text-sm text-ink-muted"
                       >
                         {tech}
                       </li>
@@ -192,7 +255,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-canvas px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                    className="glass-control inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
                   >
                     <span>Quick View Evidence</span>
                     <ArrowUpRight
@@ -217,7 +280,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                             strokeWidth={1.75}
                             aria-hidden="true"
                           />
-                          <span>Repo</span>
+                          <span>GitHub</span>
                         </a>
                       ) : null}
                       {project.links.live ? (
@@ -233,7 +296,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                             strokeWidth={1.75}
                             aria-hidden="true"
                           />
-                          <span>Live</span>
+                          <span>Live Demo</span>
                         </a>
                       ) : null}
                       {project.links.figma ? (
@@ -253,7 +316,11 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                         </a>
                       ) : null}
                     </div>
-                  ) : null}
+                  ) : (
+                    <span className="font-mono text-sm text-ink-muted">
+                      Repo / live link pending
+                    </span>
+                  )}
                 </div>
               </article>
             );
@@ -272,19 +339,22 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-40 bg-[rgba(9,9,11,0.55)] transition-opacity duration-150 dark:bg-[rgba(0,0,0,0.72)]" />
           <Dialog.Viewport className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
-            <Dialog.Popup className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-xl border border-border bg-surface text-ink shadow-xl sm:max-h-[85vh] sm:rounded-md">
+            <Dialog.Popup
+              ref={popupRef}
+              className="glass-modal max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-xl border text-ink sm:max-h-[85dvh] sm:rounded-md"
+            >
               {selectedProject ? (
                 <div>
-                  <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-surface px-6 py-5">
+                  <div className="glass-header sticky top-0 z-10 flex items-start justify-between gap-4 border-b px-6 py-5">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs text-ink-muted tabular-nums">
+                        <span className="font-mono text-sm text-ink-muted tabular-nums">
                           {selectedProject.timeframe}
                         </span>
                         {selectedProject.qaEvidence.ciStatus ? (
-                          <span className="inline-flex items-center gap-1 rounded bg-verified-surface px-2 py-0.5 font-mono text-xs text-verified-ink">
+                          <span className="inline-flex items-center gap-1 rounded bg-verified-surface px-2 py-0.5 font-mono text-sm text-verified-ink">
                             <CheckCircle2
-                              className="h-3 w-3"
+                              className="h-3.5 w-3.5"
                               strokeWidth={2}
                               aria-hidden="true"
                             />
@@ -301,7 +371,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                     </div>
                     <Dialog.Close
                       aria-label="Close project preview"
-                      className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-canvas text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                      className="glass-control inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
                     >
                       <X
                         className="h-4 w-4"
@@ -312,14 +382,91 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                   </div>
 
                   <div className="space-y-6 px-6 py-6">
-                    <div className="flex items-start gap-2.5 rounded-md border border-border bg-surface-muted p-4">
+                    <MediaGallery
+                      key={selectedProject.slug}
+                      images={collectMediaImages(
+                        selectedProject.thumbnailPath,
+                        selectedProject.screenshots,
+                      )}
+                      altBase={`${selectedProject.title} webpage`}
+                      aspect="landscape"
+                      fallbackIcon="monitor"
+                      fallbackTitle="Webpage screenshot"
+                      fallbackSubtitle={selectedProject.roles
+                        .map((r) => ROLE_LABELS[r])
+                        .join(' · ')}
+                      browserBar
+                      browserLabel={
+                        selectedProject.links.live ?? selectedProject.timeframe
+                      }
+                      imageFit={selectedProject.imageFit}
+                      itemLabel="screenshot"
+                    />
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {selectedProject.links.repo ? (
+                        <a
+                          href={selectedProject.links.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                        >
+                          <FolderGit2
+                            className="h-4 w-4"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                          View GitHub Repository
+                        </a>
+                      ) : null}
+                      {selectedProject.links.live ? (
+                        <a
+                          href={selectedProject.links.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="glass-control inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                        >
+                          <ArrowUpRight
+                            className="h-4 w-4"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                          Open Live Showcase
+                        </a>
+                      ) : null}
+                      {selectedProject.links.figma ? (
+                        <a
+                          href={selectedProject.links.figma}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="glass-control inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                        >
+                          <PenTool
+                            className="h-4 w-4"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                          Figma Prototype
+                        </a>
+                      ) : null}
+                      {!selectedProject.links.repo &&
+                      !selectedProject.links.live &&
+                      !selectedProject.links.figma ? (
+                        <p className="font-mono text-sm text-ink-muted">
+                          Repository / live deployment link pending —
+                          architecture and test notes summarized below.
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="flex items-start gap-2.5 rounded-md border border-border bg-surface-muted/80 p-4">
                       <TrendingUp
                         className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink"
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
                       <div>
-                        <p className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
+                        <p className="text-sm font-semibold text-ink-muted">
                           Measured Impact
                         </p>
                         <p className="mt-1 text-sm font-semibold text-ink">
@@ -329,7 +476,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                     </div>
 
                     <section aria-labelledby="modal-engineering-heading">
-                      <h4
+                      <h3
                         id="modal-engineering-heading"
                         className="flex items-center gap-2 font-display text-base font-semibold text-ink"
                       >
@@ -339,7 +486,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                           aria-hidden="true"
                         />
                         Engineering Architecture
-                      </h4>
+                      </h3>
                       <p className="mt-2 text-sm leading-[1.6] text-ink-muted">
                         {selectedProject.engineering.architecture}
                       </p>
@@ -354,7 +501,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                       aria-labelledby="modal-qa-heading"
                       className="border-t border-border pt-5"
                     >
-                      <h4
+                      <h3
                         id="modal-qa-heading"
                         className="flex items-center gap-2 font-display text-base font-semibold text-ink"
                       >
@@ -364,7 +511,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                           aria-hidden="true"
                         />
                         QA &amp; Testing Evidence
-                      </h4>
+                      </h3>
                       <p className="mt-2 text-sm leading-[1.6] text-ink-muted">
                         {selectedProject.qaEvidence.strategy}
                       </p>
@@ -375,7 +522,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                           ),
                         )}
                       </ul>
-                      <p className="mt-3 rounded-md border border-border bg-canvas px-3.5 py-2.5 text-sm leading-[1.55] text-ink-muted">
+                      <p className="mt-3 rounded-md border border-border bg-canvas/80 px-3.5 py-2.5 text-sm leading-[1.55] text-ink-muted">
                         <strong className="text-ink">Edge case caught:</strong>{' '}
                         {selectedProject.qaEvidence.bugOrEdgeCaseNotes}
                       </p>
@@ -385,7 +532,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                       aria-labelledby="modal-uiux-heading"
                       className="border-t border-border pt-5"
                     >
-                      <h4
+                      <h3
                         id="modal-uiux-heading"
                         className="flex items-center gap-2 font-display text-base font-semibold text-ink"
                       >
@@ -395,7 +542,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                           aria-hidden="true"
                         />
                         UI/UX &amp; Accessibility Artifacts
-                      </h4>
+                      </h3>
                       <p className="mt-2 text-sm leading-[1.6] text-ink-muted">
                         <strong className="text-ink">Design goal:</strong>{' '}
                         {selectedProject.uiuxArtifacts.designGoal}
@@ -411,62 +558,6 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                         )}
                       </ul>
                     </section>
-
-                    <div className="flex flex-wrap items-center gap-2 border-t border-border pt-5">
-                      {selectedProject.links.repo ? (
-                        <a
-                          href={selectedProject.links.repo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
-                        >
-                          <FolderGit2
-                            className="h-4 w-4"
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                          View Repository
-                        </a>
-                      ) : null}
-                      {selectedProject.links.live ? (
-                        <a
-                          href={selectedProject.links.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-canvas px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
-                        >
-                          <ArrowUpRight
-                            className="h-4 w-4"
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                          Live Showcase
-                        </a>
-                      ) : null}
-                      {selectedProject.links.figma ? (
-                        <a
-                          href={selectedProject.links.figma}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-canvas px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
-                        >
-                          <PenTool
-                            className="h-4 w-4"
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                          Figma Prototype
-                        </a>
-                      ) : null}
-                      {!selectedProject.links.repo &&
-                      !selectedProject.links.live &&
-                      !selectedProject.links.figma ? (
-                        <p className="font-mono text-xs text-ink-muted">
-                          Repository private — architecture and test notes
-                          summarized above.
-                        </p>
-                      ) : null}
-                    </div>
                   </div>
                 </div>
               ) : null}

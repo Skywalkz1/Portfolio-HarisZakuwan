@@ -17,6 +17,7 @@ export const profile = {
   linkedinUrl: 'https://www.linkedin.com/in/hrszkwnn/',
   resumePath: '/resume/resume-haris-zakuwan.pdf',
   resumeDownloadFilename: 'Resume_HarisZakuwan.pdf',
+  avatarPath: '/images/profile-haris.jpg',
   techStack: [
     {
       category: 'Development',

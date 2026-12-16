@@ -15,6 +15,31 @@
   --verified-surface: #dcfce7;
   --verified-ink: #166534;
   --destructive: #b91c1c;
+
+  /* Liquid Glass Mirror tokens (derived from warm-paper & cobalt palette) */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-header-bg: rgba(250, 249, 246, 0.78);
+  --glass-modal-bg: rgba(255, 255, 255, 0.88);
+  --glass-pill-bg: rgba(243, 242, 238, 0.76);
+  --glass-border: rgba(24, 24, 27, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.14) 36%,
+    rgba(29, 78, 216, 0.04) 64%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  --glass-sweep: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 80%
+  );
+  --glass-shadow:
+    0 10px 30px -12px rgba(24, 24, 27, 0.1),
+    0 2px 6px -1px rgba(24, 24, 27, 0.05), inset 0 1px 0 var(--glass-highlight),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55);
 }
 
 .dark {
@@ -31,6 +56,31 @@
   --verified-surface: #14532d;
   --verified-ink: #bbf7d0;
   --destructive: #f87171;
+
+  /* Liquid Glass Mirror tokens (dark charcoal + cool specular sheen) */
+  --glass-bg: rgba(22, 22, 26, 0.72);
+  --glass-header-bg: rgba(12, 12, 14, 0.78);
+  --glass-modal-bg: rgba(22, 22, 26, 0.88);
+  --glass-pill-bg: rgba(34, 34, 40, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    rgba(96, 165, 250, 0.06) 68%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  --glass-sweep: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 80%
+  );
+  --glass-shadow:
+    0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 2px 8px -1px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 var(--glass-highlight),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
@@ -92,14 +142,242 @@ a {
   text-underline-offset: 3px;
 }
 
+/* Ambient refractive light sources behind frosted glass */
+.ambient-orb-primary {
+  background: radial-gradient(
+    circle at center,
+    rgba(29, 78, 216, 0.14) 0%,
+    rgba(29, 78, 216, 0.04) 45%,
+    transparent 72%
+  );
+}
+
+.dark .ambient-orb-primary {
+  background: radial-gradient(
+    circle at center,
+    rgba(37, 99, 235, 0.2) 0%,
+    rgba(96, 165, 250, 0.06) 45%,
+    transparent 72%
+  );
+}
+
+.ambient-orb-verified {
+  background: radial-gradient(
+    circle at center,
+    rgba(22, 101, 52, 0.11) 0%,
+    rgba(22, 101, 52, 0.03) 45%,
+    transparent 72%
+  );
+}
+
+.dark .ambient-orb-verified {
+  background: radial-gradient(
+    circle at center,
+    rgba(74, 222, 128, 0.13) 0%,
+    rgba(74, 222, 128, 0.03) 45%,
+    transparent 72%
+  );
+}
+
+/* Liquid Glass Mirror surfaces (layered below @layer utilities so absolute/sticky always win) */
+@layer components {
+  .glass-header {
+    background-color: var(--glass-header-bg);
+    background-image: var(--glass-sheen);
+    border-color: var(--glass-border);
+    box-shadow: inset 0 -1px 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+  }
+
+  .glass-mirror {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--glass-bg);
+    background-image: var(--glass-sheen);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(14px) saturate(155%);
+    backdrop-filter: blur(14px) saturate(155%);
+  }
+
+  .glass-modal {
+    position: relative;
+    background-color: var(--glass-modal-bg);
+    background-image: var(--glass-sheen);
+    border-color: var(--glass-border);
+    box-shadow:
+      0 24px 56px -16px rgba(9, 9, 11, 0.28),
+      inset 0 1px 0 var(--glass-highlight),
+      inset 1px 0 0 rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  .dark .glass-modal {
+    box-shadow:
+      0 24px 60px -12px rgba(0, 0, 0, 0.78),
+      inset 0 1px 0 var(--glass-highlight),
+      inset 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-control {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--glass-bg);
+    background-image: var(--glass-sheen);
+    border-color: var(--glass-border);
+    box-shadow:
+      0 2px 10px -2px rgba(24, 24, 27, 0.08),
+      inset 0 1px 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    backdrop-filter: blur(12px) saturate(145%);
+  }
+
+  .dark .glass-control {
+    box-shadow:
+      0 4px 14px -2px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .glass-pill {
+    background-color: var(--glass-pill-bg);
+    background-image: var(--glass-sheen);
+    border-color: var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .glass-sheen-layer {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background-image: var(--glass-sweep);
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+  }
+
+  .typewriter-cursor {
+    display: inline-block;
+    margin-left: 0.08em;
+    font-weight: 400;
+    color: var(--accent-ink);
+    animation: typewriter-blink 0.9s steps(1, end) infinite;
+  }
+}
+
+@keyframes typewriter-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-header,
+  .glass-mirror,
+  .glass-modal,
+  .glass-control,
+  .glass-pill {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  .glass-header {
+    background-color: var(--canvas);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .glass-sheen-layer {
+    display: none;
+  }
+
+  .typewriter-cursor {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Circular pop-out / pop-in View Transition for ThemeToggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html[data-theme-transition='pop-out']::view-transition-new(root) {
+  animation: theme-pop-out 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html[data-theme-transition='pop-in']::view-transition-old(root) {
+  z-index: 9999;
+  animation: theme-pop-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html[data-theme-transition='pop-in']::view-transition-new(root) {
+  z-index: 1;
+}
+
+@keyframes theme-pop-out {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)
+    );
+  }
+}
+
+@keyframes theme-pop-in {
+  from {
+    clip-path: circle(
+      var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)
+    );
+  }
+  to {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
   }
 }
 
@@ -119,5 +397,16 @@ a {
     --verified-surface: #dcfce7;
     --verified-ink: #166534;
     --destructive: #b91c1c;
+  }
+
+  .glass-header,
+  .glass-mirror,
+  .glass-modal,
+  .glass-control,
+  .glass-pill {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+    box-shadow: none;
   }
 }

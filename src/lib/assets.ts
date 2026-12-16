@@ -21,3 +21,10 @@ export function withBasePath(assetPath: string): string {
 
   return `${basePath}${normalizedAsset}`;
 }
+
+export function collectMediaImages(
+  primary?: string,
+  extra?: string[],
+): string[] {
+  return Array.from(new Set([...(primary ? [primary] : []), ...(extra ?? [])]));
+}

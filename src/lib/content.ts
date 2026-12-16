@@ -30,6 +30,7 @@ export function getAllProjects(): ProjectItem[] {
     ...project,
     roles: [...project.roles],
     techStack: [...project.techStack],
+    screenshots: project.screenshots ? [...project.screenshots] : undefined,
     links: { ...project.links },
     engineering: {
       ...project.engineering,
@@ -98,6 +99,7 @@ export function filterCertificates(
 export function getAllLeadership(): LeadershipItem[] {
   return leadership.map((item) => ({
     ...item,
+    images: item.images ? [...item.images] : undefined,
     responsibilities: [...item.responsibilities],
     impactMetrics: [...item.impactMetrics],
   }));

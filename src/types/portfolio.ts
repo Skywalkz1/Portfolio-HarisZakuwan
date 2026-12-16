@@ -33,6 +33,8 @@ export interface ProfileData {
   linkedinUrl: string;
   resumePath: string;
   resumeDownloadFilename: string;
+  avatarPath?: string;
+  badgeBackImagePath?: string;
   techStack: TechStackGroup[];
   experience?: WorkExperienceItem[];
   isPlaceholder?: boolean;
@@ -48,6 +50,8 @@ export interface ProjectItem {
   roles: RoleTrack[];
   techStack: string[];
   thumbnailPath?: string;
+  screenshots?: string[];
+  imageFit?: 'cover' | 'contain';
   links: {
     repo?: string;
     live?: string;
@@ -78,7 +82,10 @@ export interface CertificateItem {
   issuedDate?: string;
   credentialId?: string;
   domain: CertDomain;
+  summary?: string;
   verifyUrl?: string;
+  imagePath?: string;
+  pdfPath?: string;
   skills: string[];
   isPlaceholder?: boolean;
 }
@@ -91,5 +98,8 @@ export interface LeadershipItem {
   summary: string;
   responsibilities: string[];
   impactMetrics: string[];
+  imagePath?: string;
+  images?: string[];
+  imageCaption?: string;
   isPlaceholder?: boolean;
 }

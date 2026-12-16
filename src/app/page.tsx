@@ -4,6 +4,7 @@ import {
   Briefcase,
   Code2,
   Download,
+  FileText,
   FolderGit2,
   GraduationCap,
   Layout,
@@ -13,7 +14,12 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { CopyEmailButton } from '@/components/landing/CopyEmailButton';
+import { HeroTypewriter } from '@/components/landing/HeroTypewriter';
+import { LanyardBadge } from '@/components/landing/LanyardBadge';
+import { LeadershipTeaser } from '@/components/landing/LeadershipTeaser';
 import { ProjectShowcase } from '@/components/landing/ProjectShowcase';
+import { TechMarquee } from '@/components/landing/TechMarquee';
+import { MirrorMotion } from '@/components/motion/MirrorMotion';
 import { WorkExperienceList } from '@/components/shared/WorkExperienceList';
 import { withBasePath } from '@/lib/assets';
 import {
@@ -66,7 +72,7 @@ export default function HomePage() {
   const leadership = getAllLeadership();
 
   return (
-    <>
+    <MirrorMotion>
       {/* Band 1: Hero & Recruiter Quick-Facts */}
       <section
         aria-labelledby="hero-heading"
@@ -86,81 +92,79 @@ export default function HomePage() {
           </span>
         </div>
 
-        <h1
-          id="hero-heading"
-          className="mt-6 font-display text-[clamp(2rem,1.5rem+2.5vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance text-ink"
-        >
-          {profile.name}
-        </h1>
-
-        <p className="mt-4 font-display text-base leading-[1.3] font-semibold text-accent-ink">
-          {profile.headline}
-        </p>
-
-        <p className="mt-4 max-w-[70ch] text-base leading-[1.6] text-ink-muted">
-          {profile.tagline}
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-2">
-          <a
-            href={withBasePath(profile.resumePath)}
-            download={profile.resumeDownloadFilename}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
-          >
-            <Download
-              className="h-4 w-4"
-              strokeWidth={1.75}
-              aria-hidden="true"
+        <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1fr)_17.5rem]">
+          <div>
+            <HeroTypewriter
+              name={profile.name}
+              headline={profile.headline}
+              summary={profile.tagline}
             />
-            Download Resume (PDF)
-          </a>
 
-          <CopyEmailButton email={profile.email} />
+            <div className="mt-8 flex flex-wrap items-center gap-2">
+              <a
+                href={withBasePath(profile.resumePath)}
+                download={profile.resumeDownloadFilename}
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              >
+                <Download
+                  className="h-4 w-4"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                Download Resume (PDF)
+              </a>
 
-          <a
-            href={profile.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
-          >
-            <FolderGit2
-              className="h-4 w-4 text-ink-muted"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <span>GitHub</span>
-            <ArrowUpRight
-              className="h-4 w-4 text-ink-muted"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </a>
+              <CopyEmailButton email={profile.email} />
 
-          <a
-            href={profile.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-sm font-semibold text-ink-muted transition-colors duration-150 hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
-          >
-            <Briefcase
-              className="h-4 w-4"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <span>LinkedIn</span>
-            <ArrowUpRight
-              className="h-4 w-4"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-control inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              >
+                <FolderGit2
+                  className="h-4 w-4 text-ink-muted"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>GitHub</span>
+                <ArrowUpRight
+                  className="h-4 w-4 text-ink-muted"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </a>
+
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-sm font-semibold text-ink-muted transition-colors duration-150 hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              >
+                <Briefcase
+                  className="h-4 w-4"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>LinkedIn</span>
+                <ArrowUpRight
+                  className="h-4 w-4"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
+
+          <LanyardBadge profile={profile} />
         </div>
 
         <dl
           aria-label="Recruiter quick facts"
-          className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
+          className="glass-mirror mt-8 grid grid-cols-1 gap-px rounded-md border bg-border/60 sm:grid-cols-2 lg:grid-cols-4"
         >
-          <div className="bg-surface p-4">
+          <span className="glass-sheen-layer" aria-hidden="true" />
+          <div className="bg-surface/65 p-4">
             <dt className="flex items-center gap-2 text-sm font-semibold text-ink-muted">
               <GraduationCap
                 className="h-4 w-4 text-accent-ink"
@@ -175,7 +179,7 @@ export default function HomePage() {
             <dd className="mt-1 text-sm text-ink-muted">{profile.school}</dd>
           </div>
 
-          <div className="bg-surface p-4">
+          <div className="bg-surface/65 p-4">
             <dt className="text-sm font-semibold text-ink-muted">
               Degree &amp; Graduation
             </dt>
@@ -187,7 +191,7 @@ export default function HomePage() {
             </dd>
           </div>
 
-          <div className="bg-surface p-4">
+          <div className="bg-surface/65 p-4">
             <dt className="text-sm font-semibold text-ink-muted">
               Academic Standing
             </dt>
@@ -208,7 +212,7 @@ export default function HomePage() {
             </dd>
           </div>
 
-          <div className="bg-surface p-4">
+          <div className="bg-surface/65 p-4">
             <dt className="text-sm font-semibold text-ink-muted">
               Target Tracks
             </dt>
@@ -225,6 +229,7 @@ export default function HomePage() {
       {/* Band 2: Featured Projects */}
       <section
         id="projects"
+        data-reveal=""
         aria-labelledby="projects-heading"
         className="border-b border-border py-12 sm:py-16"
       >
@@ -250,9 +255,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Band 3: Categorized Technical Stack */}
+      {/* Band 3: Categorized Technical Stack + Right-to-Left Framework Marquee */}
       <section
         id="capabilities"
+        data-reveal=""
         aria-labelledby="capabilities-heading"
         className="border-b border-border py-12 sm:py-16"
       >
@@ -263,7 +269,9 @@ export default function HomePage() {
           Technical Stack &amp; Engineering Practices
         </h2>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <TechMarquee />
+
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
           {profile.techStack.map((group) => (
             <div
               key={group.category}
@@ -277,7 +285,7 @@ export default function HomePage() {
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-md border border-border bg-surface-muted px-2 py-1 font-mono text-sm text-ink"
+                    className="glass-pill rounded-md border px-2 py-1 font-mono text-sm text-ink"
                   >
                     {item}
                   </li>
@@ -292,6 +300,7 @@ export default function HomePage() {
       {profile.experience?.length ? (
         <section
           id="experience"
+          data-reveal=""
           aria-labelledby="experience-heading"
           className="border-b border-border py-12 sm:py-16"
         >
@@ -319,6 +328,7 @@ export default function HomePage() {
       {/* Band 5: Compact 2-Item Summary Teasers */}
       <section
         id="credentials"
+        data-reveal=""
         aria-label="Certifications and USM Leadership highlights"
         className="border-b border-border py-12 sm:py-16"
       >
@@ -337,18 +347,44 @@ export default function HomePage() {
               <ul className="mt-4 divide-y divide-border">
                 {certificates.slice(0, 2).map((cert) => (
                   <li key={cert.id} className="py-4 first:pt-0 last:pb-0">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <h3 className="font-display text-base leading-[1.3] font-semibold text-balance text-ink">
-                          {cert.title}
-                        </h3>
-                        <p className="mt-1 text-sm text-ink-muted">
-                          {cert.issuer}
-                        </p>
+                    <div className="flex items-start gap-4">
+                      {cert.imagePath ? (
+                        <div className="aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-md border border-border bg-surface-muted sm:w-28">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={withBasePath(cert.imagePath)}
+                            alt={`${cert.title} certificate thumbnail`}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : cert.pdfPath ? (
+                        <div
+                          aria-hidden="true"
+                          className="flex aspect-[16/10] w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-md border border-border bg-surface-muted/80 text-accent-ink sm:w-28"
+                        >
+                          <FileText className="h-4 w-4" strokeWidth={1.75} />
+                          <span className="font-mono text-sm text-ink-muted">
+                            PDF
+                          </span>
+                        </div>
+                      ) : null}
+
+                      <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-display text-base leading-[1.3] font-semibold text-balance text-ink">
+                            {cert.title}
+                          </h3>
+                          <p className="mt-1 text-sm text-ink-muted">
+                            {cert.issuer}
+                            {cert.issuedDate ? ` · ${cert.issuedDate}` : ''}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded border border-border bg-surface-muted px-2 py-1 text-sm font-semibold text-ink-muted">
+                          {CERT_DOMAIN_LABELS[cert.domain]}
+                        </span>
                       </div>
-                      <span className="shrink-0 rounded border border-border bg-surface-muted px-2 py-1 text-sm font-semibold text-ink-muted">
-                        {CERT_DOMAIN_LABELS[cert.domain]}
-                      </span>
                     </div>
                   </li>
                 ))}
@@ -378,23 +414,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <ul className="mt-4 divide-y divide-border">
-                {leadership.slice(0, 2).map((item) => (
-                  <li key={item.id} className="py-4 first:pt-0 last:pb-0">
-                    <h3 className="font-display text-base leading-[1.3] font-semibold text-balance text-ink">
-                      {item.role}
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold text-accent-ink">
-                      {item.organization}
-                    </p>
-                    {item.impactMetrics[0] ? (
-                      <p className="mt-1 text-sm text-ink-muted">
-                        {item.impactMetrics[0]}
-                      </p>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
+              <LeadershipTeaser items={leadership.slice(0, 2)} />
             </div>
 
             <div className="mt-4 border-t border-border pt-4">
@@ -414,10 +434,12 @@ export default function HomePage() {
       {/* Band 6: Contact CTA Card */}
       <section
         id="contact"
+        data-reveal=""
         aria-labelledby="contact-heading"
         className="pt-12 sm:pt-16"
       >
-        <div className="rounded-md border border-border bg-surface p-6 sm:p-8">
+        <div className="glass-mirror rounded-md border p-6 sm:p-8">
+          <span className="glass-sheen-layer" aria-hidden="true" />
           <h2
             id="contact-heading"
             className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
@@ -454,7 +476,7 @@ export default function HomePage() {
 
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-canvas px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              className="glass-control inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
             >
               <Mail
                 className="h-4 w-4 text-ink-muted"
@@ -468,7 +490,7 @@ export default function HomePage() {
               href={profile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-canvas px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              className="glass-control inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
             >
               <Briefcase
                 className="h-4 w-4 text-ink-muted"
@@ -485,6 +507,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </MirrorMotion>
   );
 }

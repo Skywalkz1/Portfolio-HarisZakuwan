@@ -87,6 +87,8 @@ describe('globals.css editorial theme contract', () => {
     expect(css).toContain('scroll-padding-top: 5rem;');
     expect(css).toContain(':focus-visible');
     expect(css).toContain('prefers-reduced-motion: reduce');
+    expect(css).toContain('theme-pop-out');
+    expect(css).toContain('theme-pop-in');
     expect(css).toContain('@media print');
   });
 });

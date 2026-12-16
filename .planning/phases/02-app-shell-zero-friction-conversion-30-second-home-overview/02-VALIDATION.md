@@ -1,9 +1,9 @@
 ---
 phase: "02"
 slug: "app-shell-zero-friction-conversion-30-second-home-overview"
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: validated
+nyquist_compliant: true
+wave_0_complete: true
 created: "2026-12-15"
 ---
 
@@ -38,12 +38,12 @@ created: "2026-12-15"
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 02-01-01 | 01 | 1 | HOME-02, D-01, D-02, D-04, D-08 | T-02-02, T-02-03 | Internal nav uses `next/link`; `SiteHeader` resume anchor passes through `withBasePath()` with `normalizePathname()` active state | unit + component | `npx vitest run tests/unit/app-shell.test.tsx` | ❌ W0 | ⬜ pending |
-| 02-01-02 | 01 | 1 | HOME-02, HOME-03, D-01, D-10 | T-02-01, T-02-02 | `SiteFooter` external links use `rel="noopener noreferrer"`; resume anchor uses `withBasePath()`; `CopyEmailButton` pairs with `mailto:` | component | `npx vitest run tests/unit/app-shell.test.tsx` | ❌ W0 | ⬜ pending |
-| 02-02-01 | 02 | 2 | HOME-01..HOME-05, D-05..D-09 | T-02-04, T-02-05 | `HomePage` uses pure `src/lib/content.ts` selectors, `withBasePath()` resume anchors, and `rel="noopener noreferrer"` external links | type + lint | `npm run type-check; npm run lint` | ✅ | ⬜ pending |
-| 02-02-02 | 02 | 2 | HOME-01..HOME-05, D-05..D-09 | T-02-04, T-02-05 | Verifies above-the-fold Quick-Facts, 4 Hero CTAs, 4 featured projects, 3 tech-stack groups (0 progressbars), work experience, and 2-item teasers | component | `npx vitest run tests/unit/home-overview.test.tsx` | ❌ W0 | ⬜ pending |
-| 02-03-01 | 03 | 3 | HOME-05, D-03, D-06, D-07 | T-02-06, T-02-07 | Static `/projects`, `/certificates`, and `/leadership` omit optional `verifyUrl` cleanly without `href="#"` and keep `zod`/`node:fs` out | type + lint | `npm run type-check; npm run lint` | ✅ | ⬜ pending |
-| 02-03-02 | 03 | 3 | HOME-05, D-03, D-06, D-07 | T-02-06, T-02-07 | Verifies all 3 sub-routes, `content.test.ts` bundle hygiene, and root + `NEXT_PUBLIC_BASE_PATH=/PortfolioInternship` `out/` static builds | component + build | `npx vitest run tests/unit/sub-routes.test.tsx tests/unit/content.test.ts` | ❌ W0 | ⬜ pending |
+| 02-01-01 | 01 | 1 | HOME-02, D-01, D-02, D-04, D-08 | T-02-02, T-02-03 | Internal nav uses `next/link`; `SiteHeader` resume anchor passes through `withBasePath()` with `normalizePathname()` active state | unit + component | `npx vitest run tests/unit/app-shell.test.tsx` | ✅ | ✅ green |
+| 02-01-02 | 01 | 1 | HOME-02, HOME-03, D-01, D-10 | T-02-01, T-02-02 | `SiteFooter` external links use `rel="noopener noreferrer"`; resume anchor uses `withBasePath()`; `CopyEmailButton` pairs with `mailto:` | component | `npx vitest run tests/unit/app-shell.test.tsx` | ✅ | ✅ green |
+| 02-02-01 | 02 | 2 | HOME-01..HOME-05, D-05..D-09 | T-02-04, T-02-05 | `HomePage` uses pure `src/lib/content.ts` selectors, `withBasePath()` resume anchors, and `rel="noopener noreferrer"` external links | type + lint | `npm run type-check; npm run lint` | ✅ | ✅ green |
+| 02-02-02 | 02 | 2 | HOME-01..HOME-05, D-05..D-09 | T-02-04, T-02-05 | Verifies above-the-fold Quick-Facts, 4 Hero CTAs, 4 featured projects, 3 tech-stack groups (0 progressbars), work experience, and 2-item teasers | component | `npx vitest run tests/unit/home-overview.test.tsx` | ✅ | ✅ green |
+| 02-03-01 | 03 | 3 | HOME-05, D-03, D-06, D-07 | T-02-06, T-02-07 | Static `/projects`, `/certificates`, and `/leadership` omit optional `verifyUrl` cleanly without `href="#"` and keep `zod`/`node:fs` out | type + lint | `npm run type-check; npm run lint` | ✅ | ✅ green |
+| 02-03-02 | 03 | 3 | HOME-05, D-03, D-06, D-07 | T-02-06, T-02-07 | Verifies all 3 sub-routes, `content.test.ts` bundle hygiene, and root + `NEXT_PUBLIC_BASE_PATH=/PortfolioInternship` `out/` static builds | component + build | `npx vitest run tests/unit/sub-routes.test.tsx tests/unit/content.test.ts` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -51,10 +51,10 @@ created: "2026-12-15"
 
 ## Wave 0 Requirements
 
-- [ ] `tests/unit/app-shell.test.tsx` — covers `normalizePathname`, `isNavHrefActive`, `SiteHeader` (desktop + mobile nav landmarks, single `aria-current="page"`, `withBasePath` Resume CTA, `ThemeToggle`), and `SiteFooter` (`withBasePath` Resume CTA, `CopyEmailButton`, `mailto:`, GitHub/LinkedIn `rel="noopener noreferrer"`, colophon)
-- [ ] `tests/unit/home-overview.test.tsx` — covers `HomePage` (`/`): above-the-fold identity & USM Quick-Facts, 4-action Hero CTA cluster, 4 featured projects + `/projects` link, 3-category Tech Stack without percentage bars, `Sri Ranting Classic's Restaurant` work experience, 2-item Certifications & Leadership teasers linking to `/certificates` and `/leadership`, Contact CTA card, and zero duplicate `<header>`/`<main>`/`<footer>` landmarks
-- [ ] `tests/unit/sub-routes.test.tsx` — covers `ProjectsPage` (`/projects`), `CertificatesPage` (`/certificates`), and `LeadershipPage` (`/leadership`)
-- [ ] `tests/unit/content.test.ts` extension — assert `zod` and `node:fs` remain absent from `src/app/layout.tsx`, `src/app/**/page.tsx`, and `src/components/layout/*.tsx`
+- [x] `tests/unit/app-shell.test.tsx` — covers `normalizePathname`, `isNavHrefActive`, `SiteHeader` (desktop + mobile nav landmarks, single `aria-current="page"`, `withBasePath` Resume CTA, `ThemeToggle`), and `SiteFooter` (`withBasePath` Resume CTA, `CopyEmailButton`, `mailto:`, GitHub/LinkedIn `rel="noopener noreferrer"`, colophon)
+- [x] `tests/unit/home-overview.test.tsx` — covers `HomePage` (`/`): above-the-fold identity & USM Quick-Facts, 4-action Hero CTA cluster, 4 featured projects + `/projects` link, 3-category Tech Stack without percentage bars, `Sri Ranting Classic's Restaurant` work experience, 2-item Certifications & Leadership teasers linking to `/certificates` and `/leadership`, Contact CTA card, and zero duplicate `<header>`/`<main>`/`<footer>` landmarks
+- [x] `tests/unit/sub-routes.test.tsx` — covers `ProjectsPage` (`/projects`), `CertificatesPage` (`/certificates`), and `LeadershipPage` (`/leadership`)
+- [x] `tests/unit/content.test.ts` extension — assert `zod` and `node:fs` remain absent from `src/app/layout.tsx`, `src/app/**/page.tsx`, and `src/components/layout/*.tsx`
 
 ---
 
@@ -68,11 +68,11 @@ created: "2026-12-15"
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 15s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 15s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** validated 2026-12-15

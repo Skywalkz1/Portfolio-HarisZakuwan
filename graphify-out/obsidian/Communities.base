@@ -1,0 +1,56 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'type == "community"'
+
+formulas:
+  cohesion_tier: 'if(cohesion >= 0.7, "🟢 Tight (>=0.70)", if(cohesion >= 0.4, "🟡 Moderate", "🔵 Cross-Cutting (<0.40)"))'
+  size_label: 'members.toString() + " nodes"'
+
+properties:
+  note.community_id:
+    displayName: "ID"
+  note.members:
+    displayName: "Nodes"
+  note.cohesion:
+    displayName: "Cohesion"
+  note.layer:
+    displayName: "Primary Layer"
+  formula.cohesion_tier:
+    displayName: "Density"
+  formula.size_label:
+    displayName: "Size"
+
+summaries:
+  members: Sum
+  cohesion: Average
+
+views:
+  - type: table
+    name: "Community Topology"
+    sort:
+      - property: members
+        direction: DESC
+      - property: cohesion
+        direction: DESC
+    order:
+      - file.name
+      - community_id
+      - members
+      - cohesion
+      - formula.cohesion_tier
+      - layer
+    summaries:
+      members: Sum
+      cohesion: Average
+
+  - type: cards
+    name: "Community Cards"
+    sort:
+      - property: members
+        direction: DESC
+    order:
+      - file.name
+      - formula.size_label
+      - formula.cohesion_tier
+      - layer

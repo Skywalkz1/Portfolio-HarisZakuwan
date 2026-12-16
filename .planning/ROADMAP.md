@@ -57,17 +57,17 @@ Plans:
   3. Recruiter can copy the candidate's email address in one click (receiving an accessible `aria-live` confirmation), trigger a `mailto:` fallback, or open GitHub and LinkedIn links
   4. Recruiter can scan a categorized Tech Stack section (`Development`, `QA & Testing`, `UI/UX & Tooling`) rendered as clean tool pills without self-assessed percentage skill bars
   5. Recruiter can browse 3–4 curated Featured Projects on `/` alongside compact summary teasers linking to `/projects`, `/certificates`, and `/leadership`
-**Plans:** 3 plans
+**Plans:** 3/3 plans executed
 
 Plans:
 **Wave 1**
-- [ ] 02-01-PLAN.md — Shared App Shell (`SiteNav`, `SiteHeader`, `SiteFooter`) in `layout.tsx` with trailing-slash-normalized active nav & global conversion bar
+- [x] 02-01-PLAN.md — Shared App Shell (`SiteNav`, `SiteHeader`, `SiteFooter`) in `layout.tsx` with trailing-slash-normalized active nav & global conversion bar
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 02-02-PLAN.md — Refactored 6-band 30-second Home overview (`/`) with Hero Quick-Facts, 4 featured projects, categorized Tech Stack, Work Experience, and 2-item teasers
+- [x] 02-02-PLAN.md — Refactored 6-band 30-second Home overview (`/`) with Hero Quick-Facts, 4 featured projects, categorized Tech Stack, Work Experience, and 2-item teasers
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 02-03-PLAN.md — Lightweight static `/projects`, `/certificates`, and `/leadership` routes, bundle hygiene extension, and root + subpath `out/` verification
+- [x] 02-03-PLAN.md — Lightweight static `/projects`, `/certificates`, and `/leadership` routes, bundle hygiene extension, and root + subpath `out/` verification
 **UI hint**: yes
 
 ### Phase 3: Multi-Role Project Explorer, Quick-View Drawer & Case Studies
@@ -114,7 +114,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Static-Export Foundation, Editorial Theme & Typed Content Layer | 4/4 | Complete    | 2026-12-15 |
-| 2. App Shell, Zero-Friction Conversion & 30-Second Home Overview | 0/3 | Planned | - |
+| 2. App Shell, Zero-Friction Conversion & 30-Second Home Overview | 3/3 | In Progress | - |
 | 3. Multi-Role Project Explorer, Quick-View Drawer & Case Studies | 0/TBD | Not started | - |
 | 4. Verified Credentials & USM Campus Leadership | 0/TBD | Not started | - |
 | 5. Responsive Polish, Custom 404 & Static-Bundle Verification | 0/TBD | Not started | - |

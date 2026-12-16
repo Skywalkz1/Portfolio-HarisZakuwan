@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import CertificatesPage from '@/app/certificates/page';
 import LeadershipPage from '@/app/leadership/page';
@@ -55,9 +56,10 @@ describe('Phase 2 static sub-routes', () => {
       expectedFallbacks,
     );
 
-    expect(screen.queryAllByRole('link')).toHaveLength(
-      certificates.filter((c) => Boolean(c.verifyUrl)).length,
-    );
+    const expectedLinks =
+      certificates.filter((c) => Boolean(c.verifyUrl)).length +
+      certificates.filter((c) => Boolean(c.pdfPath)).length;
+    expect(screen.queryAllByRole('link')).toHaveLength(expectedLinks);
 
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
     expect(screen.queryByRole('main')).not.toBeInTheDocument();
@@ -89,6 +91,63 @@ describe('Phase 2 static sub-routes', () => {
     expect(verifyLink).toHaveAttribute('target', '_blank');
     expect(verifyLink).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.queryByText('Listed on PDF resume')).not.toBeInTheDocument();
+  });
+
+  it('opens the certificate preview modal when clicking Preview and shows verify + PDF actions when configured', async () => {
+    const user = userEvent.setup();
+    const baseCert = content.getAllCertificates()[0];
+    vi.spyOn(content, 'getAllCertificates').mockReturnValueOnce([
+      {
+        ...baseCert,
+        credentialId: 'COURSERA-999',
+        verifyUrl: 'https://coursera.org/verify/COURSERA-999',
+        pdfPath: '/certificates/sample-cert.pdf',
+      },
+    ]);
+
+    render(<CertificatesPage />);
+
+    await user.click(screen.getByRole('button', { name: 'Preview' }));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText(baseCert.title)).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('link', { name: /Verify Credential/i }),
+    ).toHaveAttribute('href', 'https://coursera.org/verify/COURSERA-999');
+    expect(
+      within(dialog).getByRole('link', { name: /Open Certificate PDF/i }),
+    ).toHaveAttribute('href', '/certificates/sample-cert.pdf');
+
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: /Close certificate preview/i,
+      }),
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('filters CertificatesPage (/certificates) by track and groups sections by domain', async () => {
+    const user = userEvent.setup();
+    const certificates = content.getAllCertificates();
+    render(<CertificatesPage />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Software Dev' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'QA & Testing' }),
+    ).toBeInTheDocument();
+
+    const qaFilter = screen.getByRole('button', { name: /QA & Testing/i });
+    await user.click(qaFilter);
+
+    const expectedQaCount = certificates.filter(
+      (c) => c.domain === 'qa-testing',
+    ).length;
+    expect(qaFilter).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('article')).toHaveLength(expectedQaCount);
+    expect(
+      screen.queryByRole('heading', { level: 2, name: 'Software Dev' }),
+    ).not.toBeInTheDocument();
   });
 
   it('renders LeadershipPage (/leadership) with Sri Ranting work experience and all 4 USM roles', () => {
@@ -132,5 +191,43 @@ describe('Phase 2 static sub-routes', () => {
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
     expect(screen.queryByRole('main')).not.toBeInTheDocument();
     expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
+  });
+
+  it('cycles through multiple USM leadership contribution photos when images are configured', async () => {
+    const user = userEvent.setup();
+    const baseRole = content.getAllLeadership()[0];
+    vi.spyOn(content, 'getAllLeadership').mockReturnValueOnce([
+      {
+        ...baseRole,
+        imagePath: '/leadership/pmi-1.jpg',
+        images: ['/leadership/pmi-2.jpg', '/leadership/pmi-3.jpg'],
+        imageCaption: 'PMI USM technical & protocol team',
+      },
+    ]);
+
+    render(<LeadershipPage />);
+
+    expect(screen.getByText('1 / 3')).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: 'PMI USM technical & protocol team photo 1 of 3',
+      }),
+    ).toHaveAttribute('src', '/leadership/pmi-1.jpg');
+
+    await user.click(screen.getByRole('button', { name: 'Next photo' }));
+    expect(screen.getByText('2 / 3')).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: 'PMI USM technical & protocol team photo 2 of 3',
+      }),
+    ).toHaveAttribute('src', '/leadership/pmi-2.jpg');
+
+    await user.click(screen.getByRole('button', { name: 'View photo 3 of 3' }));
+    expect(screen.getByText('3 / 3')).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: 'PMI USM technical & protocol team photo 3 of 3',
+      }),
+    ).toHaveAttribute('src', '/leadership/pmi-3.jpg');
   });
 });
