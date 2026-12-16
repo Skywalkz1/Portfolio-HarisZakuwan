@@ -4,3 +4,13 @@ out/
 .env*.local
 *.tsbuildinfo
 next-env.d.ts
+
+# AI / agent tooling & generated artifacts
+.planning/
+.gsd/
+.impeccable/
+graphify-out/
+cache/
+AGENTS.md
+GEMINI.md
+DESIGN.md
