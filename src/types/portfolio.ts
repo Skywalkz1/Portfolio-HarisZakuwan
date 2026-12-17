@@ -15,6 +15,8 @@ export interface WorkExperienceItem {
   organization: string;
   timeframe: string;
   highlights: string[];
+  images?: string[];
+  imageCaption?: string;
 }
 
 export interface ProfileData {

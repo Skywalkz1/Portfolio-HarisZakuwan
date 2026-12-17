@@ -21,6 +21,7 @@ export function getProfile(): ProfileData {
     experience: profile.experience?.map((entry) => ({
       ...entry,
       highlights: [...entry.highlights],
+      images: entry.images ? [...entry.images] : undefined,
     })),
   };
 }

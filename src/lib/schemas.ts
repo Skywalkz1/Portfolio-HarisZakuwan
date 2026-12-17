@@ -29,6 +29,8 @@ export const workExperienceSchema = z.object({
   organization: nonEmptyString,
   timeframe: nonEmptyString,
   highlights: z.array(nonEmptyString).min(1),
+  images: z.array(publicAssetPathSchema).optional(),
+  imageCaption: nonEmptyString.optional(),
 });
 
 export const profileSchema = z.object({

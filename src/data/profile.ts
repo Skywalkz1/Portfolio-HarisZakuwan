@@ -70,6 +70,14 @@ export const profile = {
         'Reconstructed and reorganized the Point-of-Sale (POS) interface to improve visual clarity and streamline daily order handling.',
         'Simplified menu layouts and screen navigation so staff could learn and operate orders efficiently during peak hours.',
       ],
+      images: [
+        '/work-experience/sri-ranting-classic-1.jpg',
+        '/work-experience/sri-ranting-classic-2.jpg',
+        '/work-experience/sri-ranting-classic-3.jpg',
+        '/work-experience/sri-ranting-classic-4.jpg',
+      ],
+      imageCaption:
+        'Sri Ranting Classic POS sales summary, dashboard, QR ordering & menu catalog',
     },
   ],
   isPlaceholder: false,

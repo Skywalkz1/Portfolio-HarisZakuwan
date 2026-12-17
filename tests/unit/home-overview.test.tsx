@@ -139,6 +139,11 @@ describe('HomePage 30-second recruiter overview', () => {
       within(experienceRegion).getByText("Sri Ranting Classic's Restaurant"),
     ).toBeInTheDocument();
     expect(
+      within(experienceRegion).getByRole('img', {
+        name: /Sri Ranting Classic POS/i,
+      }),
+    ).toHaveAttribute('src', '/work-experience/sri-ranting-classic-1.jpg');
+    expect(
       within(experienceRegion).getByRole('link', {
         name: /Full experience & leadership/i,
       }),
