@@ -3,6 +3,52 @@ import { MediaGallery } from '@/components/shared/MediaGallery';
 import { cn } from '@/lib/cn';
 import type { WorkExperienceItem } from '@/types/portfolio';
 
+function ExperienceFigure({
+  images,
+  altBase,
+  caption,
+  aspect = 'landscape',
+  imageFit = 'cover',
+  browserBar = false,
+  itemLabel = 'screenshot',
+  fallbackTitle,
+  organization,
+  className,
+}: {
+  images: string[];
+  altBase: string;
+  caption?: string;
+  aspect?: 'portrait' | 'landscape' | 'cert';
+  imageFit?: 'cover' | 'contain';
+  browserBar?: boolean;
+  itemLabel?: string;
+  fallbackTitle: string;
+  organization: string;
+  className?: string;
+}) {
+  return (
+    <figure className={className}>
+      <MediaGallery
+        images={images}
+        altBase={altBase}
+        aspect={aspect}
+        fallbackIcon="monitor"
+        fallbackTitle={fallbackTitle}
+        fallbackSubtitle={organization}
+        browserBar={browserBar}
+        imageFit={imageFit}
+        itemLabel={itemLabel}
+        expandable
+      />
+      {caption ? (
+        <figcaption className="mt-2 text-center font-mono text-sm text-ink-muted">
+          {caption}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 export function WorkExperienceList({
   experience,
 }: {
@@ -16,32 +62,54 @@ export function WorkExperienceList({
           className="rounded-md border border-border bg-surface p-6"
         >
           {job.images?.length ? (
-            <figure
-              className={cn(
-                'mx-auto mb-6',
-                job.imageAspect === 'portrait' ? 'max-w-sm' : 'max-w-md',
-              )}
-            >
-              <MediaGallery
+            job.secondaryImages?.length ? (
+              <div className="mx-auto mb-6 grid max-w-4xl grid-cols-1 items-start gap-6 md:grid-cols-2">
+                <ExperienceFigure
+                  images={job.images}
+                  altBase={
+                    job.imageCaption ?? `${job.role} at ${job.organization}`
+                  }
+                  caption={job.imageCaption}
+                  aspect={job.imageAspect ?? 'landscape'}
+                  imageFit={job.imageFit ?? 'cover'}
+                  browserBar={job.browserBar ?? false}
+                  fallbackTitle="Work experience preview"
+                  organization={job.organization}
+                  className="mx-auto w-full max-w-md"
+                />
+                <ExperienceFigure
+                  images={job.secondaryImages}
+                  altBase={
+                    job.secondaryImageCaption ??
+                    `${job.role} POS system at ${job.organization}`
+                  }
+                  caption={job.secondaryImageCaption}
+                  imageFit={job.secondaryImageFit ?? 'contain'}
+                  browserBar={job.browserBar ?? false}
+                  itemLabel="POS screen"
+                  fallbackTitle="POS terminal preview"
+                  organization={job.organization}
+                  className="mx-auto w-full max-w-md"
+                />
+              </div>
+            ) : (
+              <ExperienceFigure
                 images={job.images}
                 altBase={
                   job.imageCaption ?? `${job.role} at ${job.organization}`
                 }
+                caption={job.imageCaption}
                 aspect={job.imageAspect ?? 'landscape'}
-                fallbackIcon="monitor"
-                fallbackTitle="Work experience preview"
-                fallbackSubtitle={job.organization}
-                browserBar={job.browserBar ?? false}
                 imageFit={job.imageFit ?? 'cover'}
-                itemLabel="screenshot"
-                expandable
+                browserBar={job.browserBar ?? false}
+                fallbackTitle="Work experience preview"
+                organization={job.organization}
+                className={cn(
+                  'mx-auto mb-6',
+                  job.imageAspect === 'portrait' ? 'max-w-sm' : 'max-w-md',
+                )}
               />
-              {job.imageCaption ? (
-                <figcaption className="mt-2 text-center font-mono text-sm text-ink-muted">
-                  {job.imageCaption}
-                </figcaption>
-              ) : null}
-            </figure>
+            )
           ) : null}
 
           <div className="flex flex-wrap items-baseline justify-between gap-2">

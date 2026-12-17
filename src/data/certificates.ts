@@ -2,6 +2,34 @@ import type { CertificateItem } from '@/types/portfolio';
 
 export const certificates: CertificateItem[] = [
   {
+    id: 'google-cloud-ai-infrastructure-gpus',
+    title: 'AI Infrastructure: Cloud GPUs',
+    issuer: 'Google Cloud (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: 'MXNJMDAMZF6O',
+    domain: 'ui-ux-cloud',
+    verifyUrl: 'https://coursera.org/verify/MXNJMDAMZF6O',
+    imagePath: '/certificates/ai-infrastructure-cloud-gpus-google-cloud.png',
+    pdfPath: '/certificates/ai-infrastructure-cloud-gpus-google-cloud.pdf',
+    skills: ['Cloud GPUs', 'AI Infrastructure', 'Google Cloud', 'Compute'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'google-cloud-ai-hypercomputer',
+    title: 'AI Infrastructure: Introduction to AI Hypercomputer',
+    issuer: 'Google Cloud (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: '5BO08CBSLTTG',
+    domain: 'ui-ux-cloud',
+    verifyUrl: 'https://coursera.org/verify/5BO08CBSLTTG',
+    imagePath:
+      '/certificates/ai-infrastructure-introduction-to-ai-hypercomputer-google-cloud.png',
+    pdfPath:
+      '/certificates/ai-infrastructure-introduction-to-ai-hypercomputer-google-cloud.pdf',
+    skills: ['AI Hypercomputer', 'AI Infrastructure', 'Google Cloud'],
+    isPlaceholder: false,
+  },
+  {
     id: 'google-process-data-clean',
     title: 'Process Data from Dirty to Clean',
     issuer: 'Google (Coursera)',
