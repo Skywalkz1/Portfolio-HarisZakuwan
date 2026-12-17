@@ -16,7 +16,7 @@ export const profile = {
   githubUrl: 'https://github.com/Skywalkz1',
   linkedinUrl: 'https://www.linkedin.com/in/hrszkwnn/',
   resumePath: '/resume/resume-haris-zakuwan.pdf',
-  resumeDownloadFilename: 'Resume_HarisZakuwan.pdf',
+  resumeDownloadFilename: 'ResumeInternshipUSM_HarisZakuwan.pdf',
   avatarPath: '/images/profile-haris.jpg',
   badgeBackImagePath: '/images/haris-zakuwan.jpg',
   techStack: [
