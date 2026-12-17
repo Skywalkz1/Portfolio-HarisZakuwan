@@ -1,4 +1,5 @@
 import { Briefcase, CheckCircle2 } from 'lucide-react';
+import { GlitchText } from '@/components/motion/TextEffects';
 import { MediaGallery } from '@/components/shared/MediaGallery';
 import { cn } from '@/lib/cn';
 import type { WorkExperienceItem } from '@/types/portfolio';
@@ -59,8 +60,11 @@ export function WorkExperienceList({
       {experience.map((job) => (
         <article
           key={`${job.organization}-${job.timeframe}`}
-          className="rounded-md border border-border bg-surface p-6"
+          data-glass-tilt=""
+          className="glass-mirror glass-elevated rounded-xl border p-6"
         >
+          <span className="glass-glare-layer" aria-hidden="true" />
+          <span className="glass-sheen-layer" aria-hidden="true" />
           {job.images?.length ? (
             job.secondaryImages?.length ? (
               <div className="mx-auto mb-6 grid max-w-4xl grid-cols-1 items-start gap-6 md:grid-cols-2">
@@ -127,7 +131,7 @@ export function WorkExperienceList({
               </p>
             </div>
             <span className="font-mono text-sm text-ink-muted tabular-nums">
-              {job.timeframe}
+              <GlitchText text={job.timeframe} />
             </span>
           </div>
 

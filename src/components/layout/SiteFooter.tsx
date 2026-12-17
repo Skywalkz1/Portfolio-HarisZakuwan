@@ -14,7 +14,7 @@ const TERTIARY_LINK_CLASS =
 
 export function SiteFooter({ profile }: { profile: ProfileData }) {
   return (
-    <footer className="border-t border-border bg-canvas">
+    <footer className="glass-header border-t">
       <div className="mx-auto max-w-5xl px-6 py-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

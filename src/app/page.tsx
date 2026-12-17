@@ -20,6 +20,14 @@ import { LeadershipTeaser } from '@/components/landing/LeadershipTeaser';
 import { ProjectShowcase } from '@/components/landing/ProjectShowcase';
 import { TechMarquee } from '@/components/landing/TechMarquee';
 import { MirrorMotion } from '@/components/motion/MirrorMotion';
+import {
+  CountUp,
+  CountUpText,
+  FadeUpText,
+  FocusText,
+  GlitchText,
+  MarkerHighlight,
+} from '@/components/motion/TextEffects';
 import { WorkExperienceList } from '@/components/shared/WorkExperienceList';
 import { withBasePath } from '@/lib/assets';
 import {
@@ -79,20 +87,23 @@ export default function HomePage() {
         className="border-b border-border pt-12 pb-12 sm:pt-16 sm:pb-16"
       >
         <div className="flex flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-2 rounded-md bg-verified-surface px-2 py-1 text-sm font-semibold text-verified-ink">
+          <span className="inline-flex items-center gap-2 rounded-md bg-verified-surface px-2.5 py-1 text-sm font-semibold text-verified-ink">
             <span
               className="h-2 w-2 rounded-full bg-verified"
               aria-hidden="true"
             />
-            Available for Internship · {profile.availability}
+            <GlitchText
+              text={`Available for Internship · ${profile.availability}`}
+              triggerOnMount
+            />
           </span>
           <span className="inline-flex items-center gap-2 font-mono text-sm text-ink-muted">
             <MapPin className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            {profile.location}
+            <GlitchText text={profile.location} />
           </span>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1fr)_17.5rem]">
+        <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1fr)_18.5rem]">
           <div>
             <HeroTypewriter
               name={profile.name}
@@ -104,7 +115,7 @@ export default function HomePage() {
               <a
                 href={withBasePath(profile.resumePath)}
                 download={profile.resumeDownloadFilename}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                className="btn-primary-optical inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
               >
                 <Download
                   className="h-4 w-4"
@@ -139,16 +150,16 @@ export default function HomePage() {
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-sm font-semibold text-ink-muted transition-colors duration-150 hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                className="glass-control inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
               >
                 <Briefcase
-                  className="h-4 w-4"
+                  className="h-4 w-4 text-ink-muted"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
                 <span>LinkedIn</span>
                 <ArrowUpRight
-                  className="h-4 w-4"
+                  className="h-4 w-4 text-ink-muted"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
@@ -161,10 +172,10 @@ export default function HomePage() {
 
         <dl
           aria-label="Recruiter quick facts"
-          className="glass-mirror mt-8 grid grid-cols-1 gap-px rounded-md border bg-border/60 sm:grid-cols-2 lg:grid-cols-4"
+          className="glass-mirror glass-elevated mt-8 grid grid-cols-1 gap-px rounded-xl border bg-border/50 sm:grid-cols-2 lg:grid-cols-4"
         >
           <span className="glass-sheen-layer" aria-hidden="true" />
-          <div className="bg-surface/65 p-4">
+          <div className="bg-surface/45 p-4">
             <dt className="flex items-center gap-2 text-sm font-semibold text-ink-muted">
               <GraduationCap
                 className="h-4 w-4 text-accent-ink"
@@ -179,7 +190,7 @@ export default function HomePage() {
             <dd className="mt-1 text-sm text-ink-muted">{profile.school}</dd>
           </div>
 
-          <div className="bg-surface/65 p-4">
+          <div className="bg-surface/45 p-4">
             <dt className="text-sm font-semibold text-ink-muted">
               Degree &amp; Graduation
             </dt>
@@ -187,17 +198,17 @@ export default function HomePage() {
               {profile.degree}
             </dd>
             <dd className="mt-1 font-mono text-sm text-ink-muted tabular-nums">
-              Expected {profile.expectedGraduation}
+              <CountUpText text={`Expected ${profile.expectedGraduation}`} />
             </dd>
           </div>
 
-          <div className="bg-surface/65 p-4">
+          <div className="bg-surface/45 p-4">
             <dt className="text-sm font-semibold text-ink-muted">
               Academic Standing
             </dt>
             {profile.cgpa ? (
               <dd className="mt-2 font-mono text-sm leading-[1.4] text-ink tabular-nums">
-                {profile.cgpa}
+                <CountUpText text={profile.cgpa} />
               </dd>
             ) : null}
             <dd
@@ -207,12 +218,13 @@ export default function HomePage() {
                   : 'mt-2 font-mono text-sm text-ink-muted tabular-nums'
               }
             >
-              {totalProjectCount} projects · {certificates.length} certs ·{' '}
-              {leadership.length} roles
+              <CountUpText
+                text={`${totalProjectCount} projects · ${certificates.length} certs · ${leadership.length} roles`}
+              />
             </dd>
           </div>
 
-          <div className="bg-surface/65 p-4">
+          <div className="bg-surface/45 p-4">
             <dt className="text-sm font-semibold text-ink-muted">
               Target Tracks
             </dt>
@@ -234,12 +246,13 @@ export default function HomePage() {
         className="border-b border-border py-12 sm:py-16"
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2
+          <FocusText
+            as="h2"
             id="projects-heading"
             className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
           >
             Featured Projects
-          </h2>
+          </FocusText>
           <Link href="/projects" className={SECTION_LINK_CLASS}>
             <span>View all projects</span>
             <ArrowRight
@@ -262,12 +275,13 @@ export default function HomePage() {
         aria-labelledby="capabilities-heading"
         className="border-b border-border py-12 sm:py-16"
       >
-        <h2
+        <FadeUpText
+          as="h2"
           id="capabilities-heading"
           className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
         >
           Technical Stack &amp; Engineering Practices
-        </h2>
+        </FadeUpText>
 
         <TechMarquee />
 
@@ -275,8 +289,11 @@ export default function HomePage() {
           {profile.techStack.map((group) => (
             <div
               key={group.category}
-              className="rounded-md border border-border bg-surface p-6"
+              data-glass-tilt=""
+              className="glass-mirror glass-elevated rounded-xl border p-6"
             >
+              <span className="glass-glare-layer" aria-hidden="true" />
+              <span className="glass-sheen-layer" aria-hidden="true" />
               <h3 className="flex items-center gap-2 font-display text-base leading-[1.3] font-semibold text-ink">
                 <StackCategoryIcon category={group.category} />
                 {group.category}
@@ -305,12 +322,13 @@ export default function HomePage() {
           className="border-b border-border py-12 sm:py-16"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2
+            <FadeUpText
+              as="h2"
               id="experience-heading"
               className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
             >
               Work Experience
-            </h2>
+            </FadeUpText>
             <Link href="/leadership" className={SECTION_LINK_CLASS}>
               <span>Full experience &amp; leadership</span>
               <ArrowRight
@@ -333,14 +351,22 @@ export default function HomePage() {
         className="border-b border-border py-12 sm:py-16"
       >
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-md border border-border bg-surface p-6">
+          <div
+            data-glass-tilt=""
+            className="glass-mirror glass-elevated flex flex-col justify-between rounded-xl border p-6"
+          >
+            <span className="glass-glare-layer" aria-hidden="true" />
+            <span className="glass-sheen-layer" aria-hidden="true" />
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <h2 className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink">
+                <FadeUpText
+                  as="h2"
+                  className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
+                >
                   Certifications
-                </h2>
-                <span className="inline-flex items-center rounded-md bg-verified-surface px-2 py-1 font-mono text-sm text-verified-ink tabular-nums">
-                  {certificates.length} completed
+                </FadeUpText>
+                <span className="inline-flex items-center rounded-md bg-verified-surface px-2.5 py-1 font-mono text-sm text-verified-ink tabular-nums">
+                  <CountUp value={certificates.length} suffix=" completed" />
                 </span>
               </div>
 
@@ -403,14 +429,22 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-md border border-border bg-surface p-6">
+          <div
+            data-glass-tilt=""
+            className="glass-mirror glass-elevated flex flex-col justify-between rounded-xl border p-6"
+          >
+            <span className="glass-glare-layer" aria-hidden="true" />
+            <span className="glass-sheen-layer" aria-hidden="true" />
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <h2 className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink">
+                <FadeUpText
+                  as="h2"
+                  className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
+                >
                   USM Leadership
-                </h2>
-                <span className="inline-flex items-center rounded-md border border-border bg-surface-muted px-2 py-1 font-mono text-sm text-ink-muted tabular-nums">
-                  {leadership.length} roles
+                </FadeUpText>
+                <span className="glass-pill inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-sm text-ink-muted tabular-nums">
+                  <CountUp value={leadership.length} suffix=" roles" />
                 </span>
               </div>
 
@@ -438,14 +472,20 @@ export default function HomePage() {
         aria-labelledby="contact-heading"
         className="pt-12 sm:pt-16"
       >
-        <div className="glass-mirror rounded-md border p-6 sm:p-8">
+        <div
+          data-glass-tilt=""
+          className="glass-mirror glass-elevated rounded-xl border p-6 sm:p-8"
+        >
+          <span className="glass-glare-layer" aria-hidden="true" />
           <span className="glass-sheen-layer" aria-hidden="true" />
-          <h2
+          <FocusText
+            as="h2"
             id="contact-heading"
             className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
           >
-            Ready to contribute to your engineering, QA, or UI/UX team
-          </h2>
+            Ready to contribute to your{' '}
+            <MarkerHighlight>engineering, QA, or UI/UX team</MarkerHighlight>
+          </FocusText>
           <p className="mt-4 max-w-[70ch] text-base leading-[1.6] text-ink-muted">
             Seeking a {profile.availability} software engineering internship in
             Malaysia or remote. Reach out directly at{' '}
@@ -462,7 +502,7 @@ export default function HomePage() {
             <a
               href={withBasePath(profile.resumePath)}
               download={profile.resumeDownloadFilename}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              className="btn-primary-optical inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
             >
               <Download
                 className="h-4 w-4"

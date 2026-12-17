@@ -184,7 +184,10 @@ export function HeroTypewriter({
         </span>
       </h1>
 
-      <p className="mt-4 font-display text-base leading-[1.3] font-semibold text-accent-ink">
+      <p
+        data-focus-reveal=""
+        className="mt-4 font-display text-base leading-[1.3] font-semibold text-accent-ink"
+      >
         {headline}
       </p>
 
@@ -193,7 +196,10 @@ export function HeroTypewriter({
         className="mt-3 flex min-h-7 flex-wrap items-center gap-x-2 gap-y-1"
       >
         <span className="font-mono text-sm text-ink-muted">Target role:</span>
-        <span className="inline-grid items-center font-display text-base leading-[1.4] font-semibold text-ink">
+        <span
+          data-marker-highlight=""
+          className="marker-highlight inline-grid items-center font-display text-base leading-[1.4] font-semibold text-ink"
+        >
           <span className="sr-only">{HERO_TARGET_ROLES.join(', ')}</span>
           <span
             aria-hidden="true"

@@ -3,6 +3,8 @@ import { Archivo, JetBrains_Mono, Public_Sans } from 'next/font/google';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
+import { AmbientAtmosphere } from '@/components/motion/AmbientAtmosphere';
+import { CursorTrail } from '@/components/motion/CursorTrail';
 import { getProfile } from '@/lib/content';
 import './globals.css';
 
@@ -54,15 +56,8 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <div className="root relative flex min-h-screen flex-col overflow-x-clip bg-canvas text-ink">
-            {/* Subtle fixed refractive orbs behind Liquid Glass Mirror layers */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-            >
-              <div className="ambient-orb-primary absolute -top-32 left-1/4 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full" />
-              <div className="ambient-orb-verified absolute top-1/3 right-0 h-[26rem] w-[26rem] translate-x-1/4 rounded-full" />
-              <div className="ambient-orb-primary absolute bottom-0 left-1/2 h-[24rem] w-[24rem] -translate-x-1/2 rounded-full opacity-75" />
-            </div>
+            <AmbientAtmosphere />
+            <CursorTrail />
 
             <a
               href="#main-content"
