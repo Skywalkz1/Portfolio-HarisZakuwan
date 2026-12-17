@@ -76,7 +76,7 @@ describe('HomePage 30-second recruiter overview', () => {
     });
     expect(directEmailLink).toHaveAttribute('href', `mailto:${profile.email}`);
 
-    const githubLink = screen.getByRole('link', { name: /GitHub/i });
+    const githubLink = screen.getByRole('link', { name: 'GitHub' });
     expect(githubLink).toHaveAttribute('href', profile.githubUrl);
     expect(githubLink).toHaveAttribute('target', '_blank');
     expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
@@ -138,6 +138,19 @@ describe('HomePage 30-second recruiter overview', () => {
     expect(
       within(experienceRegion).getByText("Sri Ranting Classic's Restaurant"),
     ).toBeInTheDocument();
+    expect(
+      within(experienceRegion).getByRole('img', {
+        name: /Sri Ranting Classic POS/i,
+      }),
+    ).toHaveAttribute('src', '/work-experience/sri-ranting-classic-1.jpg');
+    expect(
+      within(experienceRegion).getByText('Private SPM Tutoring'),
+    ).toBeInTheDocument();
+    expect(
+      within(experienceRegion).getByRole('img', {
+        name: /SPM Mathematics & Additional Mathematics tutoring notes/i,
+      }),
+    ).toHaveAttribute('src', '/work-experience/tutor-math-1.jpg');
     expect(
       within(experienceRegion).getByRole('link', {
         name: /Full experience & leadership/i,
