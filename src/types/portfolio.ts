@@ -20,6 +20,9 @@ export interface WorkExperienceItem {
   imageAspect?: 'portrait' | 'landscape' | 'cert';
   imageFit?: 'cover' | 'contain';
   browserBar?: boolean;
+  secondaryImages?: string[];
+  secondaryImageCaption?: string;
+  secondaryImageFit?: 'cover' | 'contain';
 }
 
 export interface ProfileData {

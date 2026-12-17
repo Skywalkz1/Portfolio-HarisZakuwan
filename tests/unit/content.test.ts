@@ -125,7 +125,10 @@ describe('public asset existence & placeholder PDF structure', () => {
       getProfile().resumePath,
       getProfile().avatarPath,
       getProfile().badgeBackImagePath,
-      ...(getProfile().experience?.flatMap((item) => item.images ?? []) ?? []),
+      ...(getProfile().experience?.flatMap((item) => [
+        ...(item.images ?? []),
+        ...(item.secondaryImages ?? []),
+      ]) ?? []),
       ...getAllProjects().flatMap((project) => [
         project.thumbnailPath,
         ...(project.screenshots ?? []),

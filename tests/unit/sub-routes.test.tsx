@@ -207,25 +207,33 @@ describe('Phase 2 static sub-routes', () => {
 
     render(<LeadershipPage />);
 
-    expect(screen.getByText('1 / 3')).toBeInTheDocument();
+    const leadershipSection = within(
+      screen.getByRole('region', { name: 'USM Campus Leadership' }),
+    );
+
+    expect(leadershipSection.getByText('1 / 3')).toBeInTheDocument();
     expect(
-      screen.getByRole('img', {
+      leadershipSection.getByRole('img', {
         name: 'PMI USM technical & protocol team photo 1 of 3',
       }),
     ).toHaveAttribute('src', '/leadership/pmi-1.jpg');
 
-    await user.click(screen.getByRole('button', { name: 'Next photo' }));
-    expect(screen.getByText('2 / 3')).toBeInTheDocument();
+    await user.click(
+      leadershipSection.getByRole('button', { name: 'Next photo' }),
+    );
+    expect(leadershipSection.getByText('2 / 3')).toBeInTheDocument();
     expect(
-      screen.getByRole('img', {
+      leadershipSection.getByRole('img', {
         name: 'PMI USM technical & protocol team photo 2 of 3',
       }),
     ).toHaveAttribute('src', '/leadership/pmi-2.jpg');
 
-    await user.click(screen.getByRole('button', { name: 'View photo 3 of 3' }));
-    expect(screen.getByText('3 / 3')).toBeInTheDocument();
+    await user.click(
+      leadershipSection.getByRole('button', { name: 'View photo 3 of 3' }),
+    );
+    expect(leadershipSection.getByText('3 / 3')).toBeInTheDocument();
     expect(
-      screen.getByRole('img', {
+      leadershipSection.getByRole('img', {
         name: 'PMI USM technical & protocol team photo 3 of 3',
       }),
     ).toHaveAttribute('src', '/leadership/pmi-3.jpg');

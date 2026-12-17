@@ -34,6 +34,9 @@ export const workExperienceSchema = z.object({
   imageAspect: z.enum(['portrait', 'landscape', 'cert']).optional(),
   imageFit: z.enum(['cover', 'contain']).optional(),
   browserBar: z.boolean().optional(),
+  secondaryImages: z.array(publicAssetPathSchema).optional(),
+  secondaryImageCaption: nonEmptyString.optional(),
+  secondaryImageFit: z.enum(['cover', 'contain']).optional(),
 });
 
 export const profileSchema = z.object({

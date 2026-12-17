@@ -22,6 +22,9 @@ export function getProfile(): ProfileData {
       ...entry,
       highlights: [...entry.highlights],
       images: entry.images ? [...entry.images] : undefined,
+      secondaryImages: entry.secondaryImages
+        ? [...entry.secondaryImages]
+        : undefined,
     })),
   };
 }

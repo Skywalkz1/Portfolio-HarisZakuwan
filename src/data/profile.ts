@@ -77,8 +77,16 @@ export const profile = {
         '/work-experience/sri-ranting-classic-4.jpg',
       ],
       imageCaption:
-        'Sri Ranting Classic POS sales summary, dashboard, QR ordering & menu catalog',
+        'Sri Ranting Classic back-office sales summary, dashboard, QR ordering & menu catalog',
       browserBar: true,
+      secondaryImages: [
+        '/work-experience/pos-system-1.jpg',
+        '/work-experience/pos-system-2.jpg',
+        '/work-experience/pos-system-3.jpg',
+      ],
+      secondaryImageCaption:
+        'Sri Ranting Classic POS cashier terminal: open receipts, table service area & past receipts',
+      secondaryImageFit: 'contain',
     },
     {
       role: 'Mathematics & Additional Mathematics Tutor (SPM)',

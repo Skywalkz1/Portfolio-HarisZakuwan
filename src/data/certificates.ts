@@ -2,6 +2,34 @@ import type { CertificateItem } from '@/types/portfolio';
 
 export const certificates: CertificateItem[] = [
   {
+    id: 'google-cloud-ai-infrastructure-gpus',
+    title: 'AI Infrastructure: Cloud GPUs',
+    issuer: 'Google Cloud (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: 'MXNJMDAMZF6O',
+    domain: 'ui-ux-cloud',
+    verifyUrl: 'https://coursera.org/verify/MXNJMDAMZF6O',
+    imagePath: '/certificates/ai-infrastructure-cloud-gpus-google-cloud.png',
+    pdfPath: '/certificates/ai-infrastructure-cloud-gpus-google-cloud.pdf',
+    skills: ['Cloud GPUs', 'AI Infrastructure', 'Google Cloud', 'Compute'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'google-cloud-ai-hypercomputer',
+    title: 'AI Infrastructure: Introduction to AI Hypercomputer',
+    issuer: 'Google Cloud (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: '5BO08CBSLTTG',
+    domain: 'ui-ux-cloud',
+    verifyUrl: 'https://coursera.org/verify/5BO08CBSLTTG',
+    imagePath:
+      '/certificates/ai-infrastructure-introduction-to-ai-hypercomputer-google-cloud.png',
+    pdfPath:
+      '/certificates/ai-infrastructure-introduction-to-ai-hypercomputer-google-cloud.pdf',
+    skills: ['AI Hypercomputer', 'AI Infrastructure', 'Google Cloud'],
+    isPlaceholder: false,
+  },
+  {
     id: 'google-process-data-clean',
     title: 'Process Data from Dirty to Clean',
     issuer: 'Google (Coursera)',
@@ -163,6 +191,37 @@ export const certificates: CertificateItem[] = [
     imagePath: '/certificates/vhack-2026-qualifier.png',
     pdfPath: '/certificates/vhack-2026-qualifier.pdf',
     skills: ['Flutter', 'Dart', 'Mobile FinTech', 'Rapid Prototyping'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'google-gemini-certified-university-student',
+    title: 'Gemini Certified Student (University)',
+    issuer: 'Google for Education',
+    issuedDate: '2025-12',
+    credentialId: '170591319',
+    domain: 'ui-ux-cloud',
+    summary: 'Issued 31 Dec 2025 · Valid through 31 Dec 2028.',
+    verifyUrl:
+      'https://edu.google.accredible.com/34e37e5a-f294-470f-8d1b-c55438821cdb#acc.xwAcflOj',
+    imagePath:
+      '/certificates/gemini-certified-university-student-google-edu.png',
+    pdfPath: '/certificates/gemini-certified-university-student-google-edu.pdf',
+    skills: ['Google AI', 'Gemini', 'Prompt Engineering', 'Applied AI'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'google-gemini-certified-educator',
+    title: 'Gemini Certified Educator',
+    issuer: 'Google for Education',
+    issuedDate: '2025-12',
+    credentialId: '170593638',
+    domain: 'ui-ux-cloud',
+    summary: 'Issued 31 Dec 2025 · Valid through 31 Dec 2028.',
+    verifyUrl:
+      'https://edu.google.accredible.com/f0a6f27c-3147-413a-87bb-746804bfa0da#acc.ovctUwiG',
+    imagePath: '/certificates/gemini-certified-educator-google-edu.png',
+    pdfPath: '/certificates/gemini-certified-educator-google-edu.pdf',
+    skills: ['Google AI', 'Gemini', 'AI in Education', 'Applied AI'],
     isPlaceholder: false,
   },
   {
