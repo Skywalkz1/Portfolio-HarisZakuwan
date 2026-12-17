@@ -78,6 +78,28 @@ export const profile = {
       ],
       imageCaption:
         'Sri Ranting Classic POS sales summary, dashboard, QR ordering & menu catalog',
+      browserBar: true,
+    },
+    {
+      role: 'Mathematics & Additional Mathematics Tutor (SPM)',
+      organization: 'Private SPM Tutoring',
+      timeframe: 'Post-SPM · Matriculation · Year 1',
+      highlights: [
+        'Taught SPM Mathematics and Additional Mathematics to secondary school students across post-SPM, matriculation, and first-year university.',
+        'Prepared step-by-step worked solutions and digital whiteboard notes covering functions, probability, calculus, and matrices.',
+        'Guided students through past-year SPM exam questions to build problem-solving confidence and conceptual clarity.',
+      ],
+      images: [
+        '/work-experience/tutor-math-1.jpg',
+        '/work-experience/tutor-math-2.jpg',
+        '/work-experience/tutor-math-3.jpg',
+        '/work-experience/tutor-math-4.jpg',
+      ],
+      imageCaption:
+        'SPM Mathematics & Additional Mathematics tutoring notes and worked solutions',
+      imageAspect: 'portrait',
+      imageFit: 'contain',
+      browserBar: false,
     },
   ],
   isPlaceholder: false,

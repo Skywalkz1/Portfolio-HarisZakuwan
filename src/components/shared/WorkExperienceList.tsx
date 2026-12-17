@@ -1,5 +1,6 @@
 import { Briefcase, CheckCircle2 } from 'lucide-react';
 import { MediaGallery } from '@/components/shared/MediaGallery';
+import { cn } from '@/lib/cn';
 import type { WorkExperienceItem } from '@/types/portfolio';
 
 export function WorkExperienceList({
@@ -15,17 +16,23 @@ export function WorkExperienceList({
           className="rounded-md border border-border bg-surface p-6"
         >
           {job.images?.length ? (
-            <figure className="mx-auto mb-6 max-w-md">
+            <figure
+              className={cn(
+                'mx-auto mb-6',
+                job.imageAspect === 'portrait' ? 'max-w-sm' : 'max-w-md',
+              )}
+            >
               <MediaGallery
                 images={job.images}
                 altBase={
                   job.imageCaption ?? `${job.role} at ${job.organization}`
                 }
-                aspect="landscape"
+                aspect={job.imageAspect ?? 'landscape'}
                 fallbackIcon="monitor"
-                fallbackTitle="POS & accounting preview"
+                fallbackTitle="Work experience preview"
                 fallbackSubtitle={job.organization}
-                browserBar
+                browserBar={job.browserBar ?? false}
+                imageFit={job.imageFit ?? 'cover'}
                 itemLabel="screenshot"
                 expandable
               />

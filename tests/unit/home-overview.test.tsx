@@ -144,6 +144,14 @@ describe('HomePage 30-second recruiter overview', () => {
       }),
     ).toHaveAttribute('src', '/work-experience/sri-ranting-classic-1.jpg');
     expect(
+      within(experienceRegion).getByText('Private SPM Tutoring'),
+    ).toBeInTheDocument();
+    expect(
+      within(experienceRegion).getByRole('img', {
+        name: /SPM Mathematics & Additional Mathematics tutoring notes/i,
+      }),
+    ).toHaveAttribute('src', '/work-experience/tutor-math-1.jpg');
+    expect(
       within(experienceRegion).getByRole('link', {
         name: /Full experience & leadership/i,
       }),

@@ -17,6 +17,9 @@ export interface WorkExperienceItem {
   highlights: string[];
   images?: string[];
   imageCaption?: string;
+  imageAspect?: 'portrait' | 'landscape' | 'cert';
+  imageFit?: 'cover' | 'contain';
+  browserBar?: boolean;
 }
 
 export interface ProfileData {

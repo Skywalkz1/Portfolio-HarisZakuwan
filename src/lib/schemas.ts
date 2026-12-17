@@ -31,6 +31,9 @@ export const workExperienceSchema = z.object({
   highlights: z.array(nonEmptyString).min(1),
   images: z.array(publicAssetPathSchema).optional(),
   imageCaption: nonEmptyString.optional(),
+  imageAspect: z.enum(['portrait', 'landscape', 'cert']).optional(),
+  imageFit: z.enum(['cover', 'contain']).optional(),
+  browserBar: z.boolean().optional(),
 });
 
 export const profileSchema = z.object({
