@@ -1,6 +1,13 @@
 import { CheckCircle2, Users } from 'lucide-react';
 import type { Metadata } from 'next';
 import { MirrorMotion } from '@/components/motion/MirrorMotion';
+import {
+  CountUp,
+  FadeUpText,
+  FocusText,
+  GlitchText,
+  MarkerHighlight,
+} from '@/components/motion/TextEffects';
 import { MediaGallery } from '@/components/shared/MediaGallery';
 import { WorkExperienceList } from '@/components/shared/WorkExperienceList';
 import { collectMediaImages } from '@/lib/assets';
@@ -22,17 +29,32 @@ export default function LeadershipPage() {
         aria-labelledby="leadership-page-heading"
         className="border-b border-border pt-12 pb-8 sm:pt-16"
       >
-        <h1
+        <FocusText
+          as="h1"
           id="leadership-page-heading"
           className="font-display text-[clamp(2rem,1.5rem+2.5vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance text-ink"
         >
           Experience &amp; USM Campus Leadership
-        </h1>
+        </FocusText>
         <p className="mt-4 max-w-[70ch] text-base leading-[1.6] text-ink-muted">
           Applied operational work experience alongside extracurricular
-          leadership and multi-university event coordination at Universiti Sains
-          Malaysia.
+          leadership and{' '}
+          <MarkerHighlight>multi-university event coordination</MarkerHighlight>{' '}
+          at Universiti Sains Malaysia.
         </p>
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          {profile.experience?.length ? (
+            <span className="glass-pill inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-sm text-ink-muted tabular-nums">
+              <CountUp value={profile.experience.length} suffix=" work roles" />
+            </span>
+          ) : null}
+          <span className="inline-flex items-center rounded-md bg-verified-surface px-2.5 py-1 font-mono text-sm text-verified-ink tabular-nums">
+            <CountUp
+              value={leadership.length}
+              suffix=" campus leadership roles"
+            />
+          </span>
+        </div>
       </section>
 
       {profile.experience?.length ? (
@@ -41,12 +63,13 @@ export default function LeadershipPage() {
           aria-labelledby="work-experience-heading"
           className="border-b border-border py-12 sm:py-16"
         >
-          <h2
+          <FadeUpText
+            as="h2"
             id="work-experience-heading"
             className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
           >
             Work Experience
-          </h2>
+          </FadeUpText>
 
           <WorkExperienceList experience={profile.experience} />
         </section>
@@ -57,19 +80,22 @@ export default function LeadershipPage() {
         aria-labelledby="campus-leadership-heading"
         className="pt-12 sm:pt-16"
       >
-        <h2
+        <FadeUpText
+          as="h2"
           id="campus-leadership-heading"
           className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink"
         >
           USM Campus Leadership
-        </h2>
+        </FadeUpText>
 
         <div className="mt-6 space-y-6">
           {leadership.map((item) => (
             <article
               key={item.id}
-              className="glass-mirror rounded-md border p-6"
+              data-glass-tilt=""
+              className="glass-mirror glass-elevated rounded-xl border p-6"
             >
+              <span className="glass-glare-layer" aria-hidden="true" />
               <span className="glass-sheen-layer" aria-hidden="true" />
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div>
@@ -86,7 +112,7 @@ export default function LeadershipPage() {
                   </p>
                 </div>
                 <span className="font-mono text-sm text-ink-muted tabular-nums">
-                  {item.timeframe}
+                  <GlitchText text={item.timeframe} />
                 </span>
               </div>
 

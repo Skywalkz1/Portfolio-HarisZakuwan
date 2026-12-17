@@ -5,6 +5,11 @@ import { Dialog } from '@base-ui/react/dialog';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ArrowUpRight, Expand, FileText, X } from 'lucide-react';
+import {
+  CountUp,
+  FadeUpText,
+  GlitchText,
+} from '@/components/motion/TextEffects';
 import { MediaFrame } from '@/components/shared/MediaFrame';
 import { withBasePath } from '@/lib/assets';
 import { cn } from '@/lib/cn';
@@ -113,7 +118,7 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                 className={cn(
                   'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-3.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink',
                   isActive
-                    ? 'border-accent-fill bg-accent-fill text-white'
+                    ? 'btn-primary-optical border-accent-fill bg-accent-fill text-white'
                     : 'glass-control text-ink hover:border-ink-muted/40',
                 )}
               >
@@ -159,17 +164,22 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                 aria-labelledby={`cert-group-${section.domain}`}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
-                  <h2
+                  <FadeUpText
+                    as="h2"
                     id={`cert-group-${section.domain}`}
                     className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-ink"
                   >
                     {section.label}
-                  </h2>
+                  </FadeUpText>
                   <span className="font-mono text-sm text-ink-muted tabular-nums">
-                    {section.items.length}{' '}
-                    {section.items.length === 1
-                      ? 'certificate'
-                      : 'certificates'}
+                    <CountUp
+                      value={section.items.length}
+                      suffix={
+                        section.items.length === 1
+                          ? ' certificate'
+                          : ' certificates'
+                      }
+                    />
                   </span>
                 </div>
 
@@ -177,9 +187,10 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                   {section.items.map((cert) => (
                     <article
                       key={cert.id}
-                      data-glass-lift=""
-                      className="glass-mirror flex flex-col justify-between rounded-md border p-6"
+                      data-glass-tilt=""
+                      className="glass-mirror glass-elevated flex flex-col justify-between rounded-xl border p-6"
                     >
+                      <span className="glass-glare-layer" aria-hidden="true" />
                       <span className="glass-sheen-layer" aria-hidden="true" />
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -188,7 +199,7 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                           </span>
                           {cert.issuedDate ? (
                             <span className="font-mono text-sm text-ink-muted tabular-nums">
-                              Issued {cert.issuedDate}
+                              <GlitchText text={`Issued ${cert.issuedDate}`} />
                             </span>
                           ) : null}
                         </div>
@@ -416,7 +427,7 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                           href={selectedCert.verifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                          className="btn-primary-optical inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
                         >
                           <span>Verify Credential</span>
                           <ArrowUpRight

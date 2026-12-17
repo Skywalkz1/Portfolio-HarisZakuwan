@@ -1,6 +1,7 @@
 import { Download } from 'lucide-react';
 import Link from 'next/link';
 import { SiteNav } from '@/components/layout/SiteNav';
+import { GlitchText } from '@/components/motion/TextEffects';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { withBasePath } from '@/lib/assets';
 import type { ProfileData } from '@/types/portfolio';
@@ -24,7 +25,7 @@ export function SiteHeader({ profile }: { profile: ProfileData }) {
             aria-hidden="true"
             className="glass-pill inline-flex h-8 w-8 items-center justify-center rounded border font-mono text-sm text-ink"
           >
-            {initials}
+            <GlitchText text={initials} />
           </span>
           <span className="sr-only sm:not-sr-only">{profile.name}</span>
         </Link>

@@ -16,30 +16,42 @@
   --verified-ink: #166534;
   --destructive: #b91c1c;
 
-  /* Liquid Glass Mirror tokens (derived from warm-paper & cobalt palette) */
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-header-bg: rgba(250, 249, 246, 0.78);
+  /* Precision Optical Glass tokens (warm-paper + cobalt palette) */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-elevated-bg: rgba(255, 255, 255, 0.76);
+  --glass-header-bg: rgba(250, 249, 246, 0.76);
   --glass-modal-bg: rgba(255, 255, 255, 0.88);
-  --glass-pill-bg: rgba(243, 242, 238, 0.76);
-  --glass-border: rgba(24, 24, 27, 0.1);
-  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-pill-bg: rgba(243, 242, 238, 0.74);
+  --glass-border: rgba(24, 24, 27, 0.11);
+  --glass-border-strong: rgba(29, 78, 216, 0.26);
+  --glass-highlight: rgba(255, 255, 255, 0.94);
   --glass-sheen: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.62) 0%,
     rgba(255, 255, 255, 0.14) 36%,
-    rgba(29, 78, 216, 0.04) 64%,
-    rgba(255, 255, 255, 0.28) 100%
+    rgba(29, 78, 216, 0.05) 66%,
+    rgba(255, 255, 255, 0.34) 100%
   );
   --glass-sweep: linear-gradient(
     110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.65) 50%,
-    transparent 80%
+    transparent 18%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 82%
   );
   --glass-shadow:
-    0 10px 30px -12px rgba(24, 24, 27, 0.1),
+    0 12px 32px -12px rgba(24, 24, 27, 0.11),
     0 2px 6px -1px rgba(24, 24, 27, 0.05), inset 0 1px 0 var(--glass-highlight),
-    inset 1px 0 0 rgba(255, 255, 255, 0.55);
+    inset 1px 0 0 rgba(255, 255, 255, 0.58);
+  --glass-elevated-shadow:
+    0 20px 44px -16px rgba(24, 24, 27, 0.15),
+    0 4px 12px -2px rgba(29, 78, 216, 0.06),
+    inset 0 1px 0 var(--glass-highlight),
+    inset 1px 0 0 rgba(255, 255, 255, 0.65);
+  --glass-glare: rgba(29, 78, 216, 0.12);
+  --marker-bg: rgba(29, 78, 216, 0.13);
+  --marker-line: rgba(29, 78, 216, 0.42);
+  --glitch-cyan: rgba(2, 132, 199, 0.72);
+  --glitch-magenta: rgba(185, 28, 28, 0.62);
 }
 
 .dark {
@@ -57,30 +69,42 @@
   --verified-ink: #bbf7d0;
   --destructive: #f87171;
 
-  /* Liquid Glass Mirror tokens (dark charcoal + cool specular sheen) */
-  --glass-bg: rgba(22, 22, 26, 0.72);
-  --glass-header-bg: rgba(12, 12, 14, 0.78);
-  --glass-modal-bg: rgba(22, 22, 26, 0.88);
-  --glass-pill-bg: rgba(34, 34, 40, 0.76);
+  /* Precision Optical Glass tokens (obsidian-slate + cool specular sheen) */
+  --glass-bg: rgba(22, 22, 26, 0.68);
+  --glass-elevated-bg: rgba(24, 24, 30, 0.76);
+  --glass-header-bg: rgba(12, 12, 14, 0.76);
+  --glass-modal-bg: rgba(20, 20, 25, 0.88);
+  --glass-pill-bg: rgba(34, 34, 42, 0.76);
   --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-border-strong: rgba(96, 165, 250, 0.36);
+  --glass-highlight: rgba(255, 255, 255, 0.2);
   --glass-sheen: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.12) 0%,
     rgba(255, 255, 255, 0.02) 38%,
-    rgba(96, 165, 250, 0.06) 68%,
-    rgba(255, 255, 255, 0.08) 100%
+    rgba(96, 165, 250, 0.08) 68%,
+    rgba(255, 255, 255, 0.09) 100%
   );
   --glass-sweep: linear-gradient(
     110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.16) 50%,
-    transparent 80%
+    transparent 18%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 82%
   );
   --glass-shadow:
-    0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 2px 8px -1px rgba(0, 0, 0, 0.4),
+    0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 2px 8px -1px rgba(0, 0, 0, 0.42),
     inset 0 1px 0 var(--glass-highlight),
-    inset 1px 0 0 rgba(255, 255, 255, 0.08);
+    inset 1px 0 0 rgba(255, 255, 255, 0.09);
+  --glass-elevated-shadow:
+    0 24px 52px -14px rgba(0, 0, 0, 0.78),
+    0 4px 16px -2px rgba(37, 99, 235, 0.12),
+    inset 0 1px 0 var(--glass-highlight),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12);
+  --glass-glare: rgba(96, 165, 250, 0.18);
+  --marker-bg: rgba(96, 165, 250, 0.18);
+  --marker-line: rgba(96, 165, 250, 0.58);
+  --glitch-cyan: rgba(56, 189, 248, 0.85);
+  --glitch-magenta: rgba(248, 113, 113, 0.78);
 }
 
 @theme inline {
@@ -105,6 +129,8 @@
 
 html {
   scroll-padding-top: 5rem;
+  scrollbar-color: var(--border) var(--canvas);
+  scrollbar-width: thin;
 }
 
 body {
@@ -146,17 +172,19 @@ a {
 .ambient-orb-primary {
   background: radial-gradient(
     circle at center,
-    rgba(29, 78, 216, 0.14) 0%,
-    rgba(29, 78, 216, 0.04) 45%,
+    rgba(29, 78, 216, 0.16) 0%,
+    rgba(29, 78, 216, 0.05) 45%,
     transparent 72%
   );
+  animation: orb-drift-a 26s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .dark .ambient-orb-primary {
   background: radial-gradient(
     circle at center,
-    rgba(37, 99, 235, 0.2) 0%,
-    rgba(96, 165, 250, 0.06) 45%,
+    rgba(37, 99, 235, 0.24) 0%,
+    rgba(96, 165, 250, 0.08) 45%,
     transparent 72%
   );
 }
@@ -164,30 +192,112 @@ a {
 .ambient-orb-verified {
   background: radial-gradient(
     circle at center,
-    rgba(22, 101, 52, 0.11) 0%,
-    rgba(22, 101, 52, 0.03) 45%,
+    rgba(22, 101, 52, 0.13) 0%,
+    rgba(22, 101, 52, 0.04) 45%,
     transparent 72%
   );
+  animation: orb-drift-b 32s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .dark .ambient-orb-verified {
   background: radial-gradient(
     circle at center,
-    rgba(74, 222, 128, 0.13) 0%,
-    rgba(74, 222, 128, 0.03) 45%,
+    rgba(74, 222, 128, 0.16) 0%,
+    rgba(74, 222, 128, 0.04) 45%,
     transparent 72%
   );
 }
 
-/* Liquid Glass Mirror surfaces (layered below @layer utilities so absolute/sticky always win) */
+/* Animated GPU-composited film grain overlay */
+.ambient-grain-shell {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.ambient-grain-layer {
+  position: absolute;
+  inset: -12%;
+  opacity: 0.036;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  animation: grain-shift 6s steps(8, end) infinite;
+  will-change: transform;
+}
+
+.dark .ambient-grain-layer {
+  opacity: 0.048;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate3d(0%, 0%, 0);
+  }
+  12.5% {
+    transform: translate3d(-4%, -6%, 0);
+  }
+  25% {
+    transform: translate3d(5%, -3%, 0);
+  }
+  37.5% {
+    transform: translate3d(-6%, 5%, 0);
+  }
+  50% {
+    transform: translate3d(4%, 6%, 0);
+  }
+  62.5% {
+    transform: translate3d(-3%, 4%, 0);
+  }
+  75% {
+    transform: translate3d(6%, -5%, 0);
+  }
+  87.5% {
+    transform: translate3d(-5%, -2%, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes orb-drift-a {
+  0% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-46%, 22px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-54%, -14px, 0) scale(0.97);
+  }
+}
+
+@keyframes orb-drift-b {
+  0% {
+    transform: translate3d(25%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(21%, -24px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(28%, 18px, 0) scale(0.96);
+  }
+}
+
+/* Precision Optical Glass surfaces (layered below @layer utilities so absolute/sticky always win) */
 @layer components {
   .glass-header {
     background-color: var(--glass-header-bg);
     background-image: var(--glass-sheen);
     border-color: var(--glass-border);
     box-shadow: inset 0 -1px 0 var(--glass-highlight);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
   }
 
   .glass-mirror {
@@ -197,8 +307,26 @@ a {
     background-image: var(--glass-sheen);
     border-color: var(--glass-border);
     box-shadow: var(--glass-shadow);
-    -webkit-backdrop-filter: blur(14px) saturate(155%);
-    backdrop-filter: blur(14px) saturate(155%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  .glass-elevated {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--glass-elevated-bg);
+    background-image: var(--glass-sheen);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-elevated-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(168%);
+    backdrop-filter: blur(18px) saturate(168%);
+    transition:
+      border-color 180ms ease,
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-elevated:hover {
+    border-color: var(--glass-border-strong);
   }
 
   .glass-modal {
@@ -209,16 +337,16 @@ a {
     box-shadow:
       0 24px 56px -16px rgba(9, 9, 11, 0.28),
       inset 0 1px 0 var(--glass-highlight),
-      inset 1px 0 0 rgba(255, 255, 255, 0.4);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    backdrop-filter: blur(16px) saturate(160%);
+      inset 1px 0 0 rgba(255, 255, 255, 0.42);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
   }
 
   .dark .glass-modal {
     box-shadow:
-      0 24px 60px -12px rgba(0, 0, 0, 0.78),
+      0 24px 60px -12px rgba(0, 0, 0, 0.8),
       inset 0 1px 0 var(--glass-highlight),
-      inset 1px 0 0 rgba(255, 255, 255, 0.08);
+      inset 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   .glass-control {
@@ -230,8 +358,8 @@ a {
     box-shadow:
       0 2px 10px -2px rgba(24, 24, 27, 0.08),
       inset 0 1px 0 var(--glass-highlight);
-    -webkit-backdrop-filter: blur(12px) saturate(145%);
-    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
   }
 
   .dark .glass-control {
@@ -247,6 +375,12 @@ a {
     box-shadow: inset 0 1px 0 var(--glass-highlight);
   }
 
+  .btn-primary-optical {
+    box-shadow:
+      0 10px 24px -10px rgba(29, 78, 216, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
   .glass-sheen-layer {
     pointer-events: none;
     position: absolute;
@@ -254,6 +388,92 @@ a {
     background-image: var(--glass-sweep);
     transform: translateX(-130%);
     opacity: 0;
+  }
+
+  .glass-glare-layer {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: var(--glare-opacity, 0);
+    background: radial-gradient(
+      260px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      var(--glass-glare),
+      transparent 70%
+    );
+    transition: opacity 220ms ease;
+  }
+
+  /* Marker Highlight text sweep */
+  .marker-highlight {
+    position: relative;
+    display: inline;
+    padding: 0 0.2em;
+    margin: 0 -0.1em;
+    border-radius: 4px;
+    background-image: linear-gradient(
+      to top,
+      var(--marker-line) 0%,
+      var(--marker-line) 12%,
+      var(--marker-bg) 12%,
+      var(--marker-bg) 100%
+    );
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: var(--marker-progress, 100%) 100%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Restrained RGB chromatic micro-glitch (hover / entrance burst only) */
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .glitch-text:hover::before,
+  .glitch-text:focus-visible::before,
+  .glitch-text[data-glitch-active='true']::before {
+    color: var(--glitch-cyan);
+    animation: rgb-glitch-a 260ms steps(2, end) 1;
+  }
+
+  .glitch-text:hover::after,
+  .glitch-text:focus-visible::after,
+  .glitch-text[data-glitch-active='true']::after {
+    color: var(--glitch-magenta);
+    animation: rgb-glitch-b 260ms steps(2, end) 1;
+  }
+
+  /* Holographic foil texture for 3D lanyard card */
+  .lanyard-holo-layer {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: var(--card-holo-opacity, 0.28);
+    background:
+      radial-gradient(
+        220px circle at var(--card-glare-x, 50%) var(--card-glare-y, 35%),
+        rgba(96, 165, 250, 0.28),
+        rgba(74, 222, 128, 0.12) 40%,
+        transparent 72%
+      ),
+      repeating-linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0.08) 2px,
+        rgba(255, 255, 255, 0) 6px
+      );
+    transition: opacity 220ms ease;
   }
 
   .marquee-mask {
@@ -282,6 +502,42 @@ a {
   }
 }
 
+@keyframes rgb-glitch-a {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(-1.5px, 0, 0);
+    clip-path: inset(0 0 58% 0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate3d(1.5px, -0.5px, 0);
+    clip-path: inset(32% 0 24% 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rgb-glitch-b {
+  0% {
+    opacity: 0.8;
+    transform: translate3d(1.5px, 0, 0);
+    clip-path: inset(52% 0 0 0);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(-1.5px, 0.5px, 0);
+    clip-path: inset(12% 0 46% 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 @keyframes typewriter-blink {
   0%,
   49% {
@@ -296,6 +552,7 @@ a {
 @media (prefers-reduced-transparency: reduce) {
   .glass-header,
   .glass-mirror,
+  .glass-elevated,
   .glass-modal,
   .glass-control,
   .glass-pill {
@@ -309,6 +566,11 @@ a {
   .glass-header {
     background-color: var(--canvas);
   }
+
+  .glass-glare-layer,
+  .lanyard-holo-layer {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -316,8 +578,22 @@ a {
     scroll-behavior: auto;
   }
 
-  .glass-sheen-layer {
+  .ambient-orb-primary,
+  .ambient-orb-verified,
+  .ambient-grain-layer {
+    animation: none;
+    transform: none;
+  }
+
+  .glass-sheen-layer,
+  .glass-glare-layer,
+  .glitch-text::before,
+  .glitch-text::after {
     display: none;
+  }
+
+  .marker-highlight {
+    background-size: 100% 100%;
   }
 
   .typewriter-cursor {
@@ -399,8 +675,13 @@ html[data-theme-transition='pop-in']::view-transition-new(root) {
     --destructive: #b91c1c;
   }
 
+  .ambient-grain-shell {
+    display: none;
+  }
+
   .glass-header,
   .glass-mirror,
+  .glass-elevated,
   .glass-modal,
   .glass-control,
   .glass-pill {

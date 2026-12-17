@@ -15,6 +15,7 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
+import { GlitchText } from '@/components/motion/TextEffects';
 import { MediaFrame } from '@/components/shared/MediaFrame';
 import { MediaGallery } from '@/components/shared/MediaGallery';
 import { collectMediaImages } from '@/lib/assets';
@@ -109,7 +110,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
               className={cn(
                 'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-3.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink',
                 isActive
-                  ? 'border-accent-fill bg-accent-fill text-white'
+                  ? 'btn-primary-optical border-accent-fill bg-accent-fill text-white'
                   : 'glass-control text-ink hover:border-ink-muted/40',
               )}
             >
@@ -162,9 +163,10 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
             return (
               <article
                 key={project.slug}
-                data-glass-lift=""
-                className="glass-mirror flex flex-col justify-between rounded-md border p-6 transition-colors duration-150 hover:border-ink-muted/45"
+                data-glass-tilt=""
+                className="glass-mirror glass-elevated flex flex-col justify-between rounded-xl border p-6"
               >
+                <span className="glass-glare-layer" aria-hidden="true" />
                 <span className="glass-sheen-layer" aria-hidden="true" />
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -179,7 +181,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                       ))}
                     </div>
                     <span className="font-mono text-sm text-ink-muted tabular-nums">
-                      {project.timeframe}
+                      <GlitchText text={project.timeframe} />
                     </span>
                   </div>
 
@@ -231,7 +233,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                           strokeWidth={2}
                           aria-hidden="true"
                         />
-                        {project.qaEvidence.ciStatus}
+                        <GlitchText text={project.qaEvidence.ciStatus} />
                       </span>
                     </div>
                   ) : null}
@@ -409,7 +411,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                           href={selectedProject.links.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+                          className="btn-primary-optical inline-flex min-h-11 items-center gap-2 rounded-md bg-accent-fill px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-fill/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
                         >
                           <FolderGit2
                             className="h-4 w-4"

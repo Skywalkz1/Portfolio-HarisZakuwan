@@ -45,8 +45,8 @@ export function SiteNav({ variant }: { variant: 'desktop' | 'mobile' }) {
           'inline-flex min-h-11 items-center rounded-md text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink',
           isMobile ? 'px-2' : 'px-3',
           active
-            ? 'bg-surface-muted text-ink'
-            : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
+            ? 'glass-pill border text-ink'
+            : 'border border-transparent text-ink-muted hover:bg-surface-muted/75 hover:text-ink',
         )}
       >
         {link.label}
