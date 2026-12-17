@@ -194,6 +194,37 @@ export const certificates: CertificateItem[] = [
     isPlaceholder: false,
   },
   {
+    id: 'google-gemini-certified-university-student',
+    title: 'Gemini Certified Student (University)',
+    issuer: 'Google for Education',
+    issuedDate: '2025-12',
+    credentialId: '170591319',
+    domain: 'ui-ux-cloud',
+    summary: 'Issued 31 Dec 2025 · Valid through 31 Dec 2028.',
+    verifyUrl:
+      'https://edu.google.accredible.com/34e37e5a-f294-470f-8d1b-c55438821cdb#acc.xwAcflOj',
+    imagePath:
+      '/certificates/gemini-certified-university-student-google-edu.png',
+    pdfPath: '/certificates/gemini-certified-university-student-google-edu.pdf',
+    skills: ['Google AI', 'Gemini', 'Prompt Engineering', 'Applied AI'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'google-gemini-certified-educator',
+    title: 'Gemini Certified Educator',
+    issuer: 'Google for Education',
+    issuedDate: '2025-12',
+    credentialId: '170593638',
+    domain: 'ui-ux-cloud',
+    summary: 'Issued 31 Dec 2025 · Valid through 31 Dec 2028.',
+    verifyUrl:
+      'https://edu.google.accredible.com/f0a6f27c-3147-413a-87bb-746804bfa0da#acc.ovctUwiG',
+    imagePath: '/certificates/gemini-certified-educator-google-edu.png',
+    pdfPath: '/certificates/gemini-certified-educator-google-edu.pdf',
+    skills: ['Google AI', 'Gemini', 'AI in Education', 'Applied AI'],
+    isPlaceholder: false,
+  },
+  {
     id: 'microsoft-ai-teach-data-analytics',
     title: 'Microsoft AI TEACH: Data Analytics Program',
     issuer: 'Microsoft · Biji-biji Initiative · Mereka',
