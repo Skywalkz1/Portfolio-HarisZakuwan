@@ -2,6 +2,78 @@ import type { CertificateItem } from '@/types/portfolio';
 
 export const certificates: CertificateItem[] = [
   {
+    id: 'microsoft-ai-and-ml-engineering',
+    title: 'Microsoft AI & ML Engineering',
+    issuer: 'Microsoft (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: 'NT7UD559A3C5',
+    domain: 'software-dev',
+    summary:
+      '5-course Professional Certificate covering AI/ML foundations, algorithms, intelligent troubleshooting agents, Microsoft Azure for AI/ML, and advanced capstone deployment.',
+    verifyUrl: 'https://coursera.org/verify/professional-cert/NT7UD559A3C5',
+    imagePath: '/certificates/microsoft-ai-and-ml-engineering.png',
+    pdfPath: '/certificates/microsoft-ai-and-ml-engineering.pdf',
+    skills: ['AI & ML', 'Azure AI', 'ML Deployment', 'Troubleshooting Agents'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'microsoft-advanced-ai-ml-capstone',
+    title: 'Advanced AI and Machine Learning Techniques and Capstone',
+    issuer: 'Microsoft (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: '806U8IDV3FHP',
+    domain: 'software-dev',
+    verifyUrl: 'https://coursera.org/verify/806U8IDV3FHP',
+    imagePath:
+      '/certificates/advanced-ai-and-ml-techniques-and-capstone-microsoft.png',
+    pdfPath:
+      '/certificates/advanced-ai-and-ml-techniques-and-capstone-microsoft.pdf',
+    skills: ['Advanced ML', 'AI Capstone', 'Model Evaluation', 'Applied AI'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'microsoft-building-intelligent-troubleshooting-agents',
+    title: 'Building Intelligent Troubleshooting Agents',
+    issuer: 'Microsoft (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: 'NVRFTL4GR6MP',
+    domain: 'qa-testing',
+    verifyUrl: 'https://coursera.org/verify/NVRFTL4GR6MP',
+    imagePath:
+      '/certificates/building-intelligent-troubleshooting-agents-microsoft.png',
+    pdfPath:
+      '/certificates/building-intelligent-troubleshooting-agents-microsoft.pdf',
+    skills: ['AI Agents', 'Troubleshooting', 'Diagnostics', 'Automation'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'microsoft-ai-ml-algorithms-techniques',
+    title: 'AI and Machine Learning Algorithms and Techniques',
+    issuer: 'Microsoft (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: '18BZDVM2GSJX',
+    domain: 'software-dev',
+    verifyUrl: 'https://coursera.org/verify/18BZDVM2GSJX',
+    imagePath:
+      '/certificates/ai-and-ml-algorithms-and-techniques-microsoft.png',
+    pdfPath: '/certificates/ai-and-ml-algorithms-and-techniques-microsoft.pdf',
+    skills: ['ML Algorithms', 'Supervised Learning', 'Model Tuning', 'Python'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'microsoft-foundations-ai-ml',
+    title: 'Foundations of AI and Machine Learning',
+    issuer: 'Microsoft (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: 'E9XLZM4TB4Z2',
+    domain: 'software-dev',
+    verifyUrl: 'https://coursera.org/verify/E9XLZM4TB4Z2',
+    imagePath: '/certificates/foundations-of-ai-and-ml-microsoft.png',
+    pdfPath: '/certificates/foundations-of-ai-and-ml-microsoft.pdf',
+    skills: ['AI Foundations', 'Machine Learning', 'Data Prep', 'AI Ethics'],
+    isPlaceholder: false,
+  },
+  {
     id: 'google-cloud-ai-infrastructure-gpus',
     title: 'AI Infrastructure: Cloud GPUs',
     issuer: 'Google Cloud (Coursera)',

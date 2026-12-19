@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import Link from 'next/link';
+import { IssuerLogo } from '@/components/certificates/IssuerLogo';
 import { CopyEmailButton } from '@/components/landing/CopyEmailButton';
 import { HeroTypewriter } from '@/components/landing/HeroTypewriter';
 import { LanyardBadge } from '@/components/landing/LanyardBadge';
@@ -402,9 +403,15 @@ export default function HomePage() {
                           <h3 className="font-display text-base leading-[1.3] font-semibold text-balance text-ink">
                             {cert.title}
                           </h3>
-                          <p className="mt-1 text-sm text-ink-muted">
-                            {cert.issuer}
-                            {cert.issuedDate ? ` · ${cert.issuedDate}` : ''}
+                          <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-muted">
+                            <IssuerLogo
+                              issuer={cert.issuer}
+                              className="h-4 w-4 shrink-0"
+                            />
+                            <span>
+                              {cert.issuer}
+                              {cert.issuedDate ? ` · ${cert.issuedDate}` : ''}
+                            </span>
                           </p>
                         </div>
                         <span className="shrink-0 rounded border border-border bg-surface-muted px-2 py-1 text-sm font-semibold text-ink-muted">
