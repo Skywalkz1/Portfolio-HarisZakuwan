@@ -1,3 +1,5 @@
+import { withBasePath } from '@/lib/assets';
+
 export function IssuerLogo({
   issuer,
   className = 'h-5 w-5 shrink-0',
@@ -106,6 +108,56 @@ export function IssuerLogo({
         <rect x="2" y="12.7" width="9.3" height="9.3" fill="#00A4EF" />
         <rect x="12.7" y="12.7" width="9.3" height="9.3" fill="#FFB900" />
       </svg>
+    );
+  }
+
+  if (normalized.includes('scrimba')) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        data-issuer-logo="scrimba"
+        className={className}
+      >
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#2B283A" />
+        <rect
+          x="6.5"
+          y="10.2"
+          width="6.5"
+          height="3.2"
+          rx="1.6"
+          fill="#A78BFA"
+        />
+        <rect
+          x="10.8"
+          y="6.2"
+          width="6.8"
+          height="3.2"
+          rx="1.6"
+          fill="#FFFFFF"
+        />
+        <rect
+          x="7.2"
+          y="14.6"
+          width="9.6"
+          height="3.2"
+          rx="1.6"
+          fill="#FFFFFF"
+        />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('usm')) {
+    return (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img
+        src={withBasePath('/images/usm-logo.png')}
+        alt=""
+        aria-hidden="true"
+        data-issuer-logo="usm"
+        className={`${className} object-contain`}
+      />
     );
   }
 

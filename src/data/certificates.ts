@@ -2,6 +2,49 @@ import type { CertificateItem } from '@/types/portfolio';
 
 export const certificates: CertificateItem[] = [
   {
+    id: 'google-introduction-data-analysis-python',
+    title: 'Introduction to Data Analysis Using Python',
+    issuer: 'Google (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: '4X97SFOIOEC4',
+    domain: 'qa-testing',
+    verifyUrl: 'https://coursera.org/verify/4X97SFOIOEC4',
+    imagePath:
+      '/certificates/introduction-to-data-analysis-using-python-google.png',
+    pdfPath:
+      '/certificates/introduction-to-data-analysis-using-python-google.pdf',
+    skills: ['Python', 'Data Analysis', 'Data Exploration'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'google-share-data-visualization',
+    title: 'Share Data Through the Art of Visualization',
+    issuer: 'Google (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: '0PYR6W6MNRQK',
+    domain: 'qa-testing',
+    verifyUrl: 'https://coursera.org/verify/0PYR6W6MNRQK',
+    imagePath:
+      '/certificates/share-data-through-the-art-of-visualization-google.png',
+    pdfPath:
+      '/certificates/share-data-through-the-art-of-visualization-google.pdf',
+    skills: ['Data Visualization', 'Data Storytelling', 'Dashboards'],
+    isPlaceholder: false,
+  },
+  {
+    id: 'google-analyze-data-answer-questions',
+    title: 'Analyze Data to Answer Questions',
+    issuer: 'Google (Coursera)',
+    issuedDate: '2026-12',
+    credentialId: 'DQRCBDYZABQV',
+    domain: 'qa-testing',
+    verifyUrl: 'https://coursera.org/verify/DQRCBDYZABQV',
+    imagePath: '/certificates/analyze-data-to-answer-questions-google.png',
+    pdfPath: '/certificates/analyze-data-to-answer-questions-google.pdf',
+    skills: ['Data Analysis', 'SQL', 'Spreadsheets', 'Data Insights'],
+    isPlaceholder: false,
+  },
+  {
     id: 'microsoft-ai-and-ml-engineering',
     title: 'Microsoft AI & ML Engineering',
     issuer: 'Microsoft (Coursera)',
