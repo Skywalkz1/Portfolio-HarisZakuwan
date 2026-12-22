@@ -66,6 +66,29 @@ describe('Phase 2 static sub-routes', () => {
     expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
   });
 
+  it('renders issuer logos for Google, Google Cloud, IBM, Microsoft, Scrimba, and USM on certificate cards', () => {
+    const { container } = render(<CertificatesPage />);
+
+    expect(
+      container.querySelectorAll('[data-issuer-logo="google"]').length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      container.querySelectorAll('[data-issuer-logo="google-cloud"]').length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      container.querySelectorAll('[data-issuer-logo="ibm"]').length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      container.querySelectorAll('[data-issuer-logo="microsoft"]').length,
+    ).toBeGreaterThanOrEqual(5);
+    expect(
+      container.querySelectorAll('[data-issuer-logo="scrimba"]').length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      container.querySelectorAll('[data-issuer-logo="usm"]').length,
+    ).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders Verify Credential external link with rel="noopener noreferrer" when verifyUrl is present', () => {
     const baseCert = content.getAllCertificates()[0];
     vi.spyOn(content, 'getAllCertificates').mockReturnValueOnce([

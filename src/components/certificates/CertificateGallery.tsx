@@ -5,6 +5,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ArrowUpRight, Expand, FileText, X } from 'lucide-react';
+import { IssuerLogo } from '@/components/certificates/IssuerLogo';
 import {
   CountUp,
   FadeUpText,
@@ -255,8 +256,9 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                         <h3 className="mt-4 font-display text-base leading-[1.3] font-semibold text-balance text-ink">
                           {cert.title}
                         </h3>
-                        <p className="mt-1 text-sm font-semibold text-ink-muted">
-                          {cert.issuer}
+                        <p className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-ink-muted">
+                          <IssuerLogo issuer={cert.issuer} />
+                          <span>{cert.issuer}</span>
                         </p>
 
                         {cert.summary ? (
@@ -373,11 +375,14 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                       <Dialog.Title className="mt-2 font-display text-2xl leading-[1.2] font-semibold tracking-[-0.025em] text-balance text-ink">
                         {selectedCert.title}
                       </Dialog.Title>
-                      <Dialog.Description className="mt-1 text-sm font-semibold text-ink-muted">
-                        {selectedCert.issuer}
-                        {selectedCert.issuedDate
-                          ? ` · Issued ${selectedCert.issuedDate}`
-                          : ''}
+                      <Dialog.Description className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-ink-muted">
+                        <IssuerLogo issuer={selectedCert.issuer} />
+                        <span>
+                          {selectedCert.issuer}
+                          {selectedCert.issuedDate
+                            ? ` · Issued ${selectedCert.issuedDate}`
+                            : ''}
+                        </span>
                       </Dialog.Description>
                     </div>
                     <Dialog.Close
